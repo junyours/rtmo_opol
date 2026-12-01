@@ -113,8 +113,8 @@ class DatabaseSeeder extends Seeder
     private function seedSettings(): void
     {
         $settings = [
-            ['setting_key' => 'company_name', 'setting_value' => 'TEMU Traffic System', 'setting_type' => 'text', 'description' => 'Company name', 'group_name' => 'general'],
-            ['setting_key' => 'company_address', 'setting_value' => 'El Salvador City, Misamis Oriental, Philippines', 'setting_type' => 'text', 'description' => 'Company address', 'group_name' => 'general'],
+            ['setting_key' => 'company_name', 'setting_value' => 'RTMO Traffic System', 'setting_type' => 'text', 'description' => 'Company name', 'group_name' => 'general'],
+            ['setting_key' => 'company_address', 'setting_value' => 'Opol Mis. Or., Misamis Oriental, Philippines', 'setting_type' => 'text', 'description' => 'Company address', 'group_name' => 'general'],
             ['setting_key' => 'time_in_start', 'setting_value' => '08:00:00', 'setting_type' => 'text', 'description' => 'Official time-in start', 'group_name' => 'attendance'],
             ['setting_key' => 'time_out_end', 'setting_value' => '17:00:00', 'setting_type' => 'text', 'description' => 'Official time-out end', 'group_name' => 'attendance'],
             ['setting_key' => 'grace_period_minutes', 'setting_value' => (string) self::GRACE_MINUTES, 'setting_type' => 'number', 'description' => 'Grace period before marking late', 'group_name' => 'attendance'],
@@ -148,17 +148,17 @@ class DatabaseSeeder extends Seeder
             ['email' => 'luiskarlcons@gmail.com', 'firstname' => 'Luis Karl', 'middlename' => 'Bautista', 'lastname' => 'Consolacion', 'role' => 'staff', 'contact_number' => '09171234503'],
             ['email' => 'occ.detchos.juliane@gmail.com', 'firstname' => 'Juliane', 'middlename' => 'Gonzales', 'lastname' => 'Detchos', 'role' => 'enforcer', 'contact_number' => '09171234510'],
             ['email' => 'occ.villanueva.jessamae@gmail.com', 'firstname' => 'Jessamae', 'middlename' => 'Bautista', 'lastname' => 'Villanueva', 'role' => 'enforcer', 'contact_number' => '09171234511'],
-            // TEMU enforcer personnel list (imported from TEMU_Enforcers_Personnel_List.xlsx)
-            ['email' => 'neil.temu@gov.ph', 'firstname' => 'Neil', 'middlename' => 'Francis', 'lastname' => 'Gagno', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'kyle.temu@gov.ph', 'firstname' => 'Kyle', 'middlename' => null, 'lastname' => 'Galagnara', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'john.temu@gov.ph', 'firstname' => 'John', 'middlename' => 'Raymond', 'lastname' => 'Omega', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'billy.temu@gov.ph', 'firstname' => 'Billy', 'middlename' => 'Jun', 'lastname' => 'Tecson', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'jay.temu@gov.ph', 'firstname' => 'Jay', 'middlename' => 'Rom', 'lastname' => 'Canaugan', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'rene.temu@gov.ph', 'firstname' => 'Rene', 'middlename' => null, 'lastname' => 'Talasan', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'jayrom.temu@gov.ph', 'firstname' => 'Jayrom', 'middlename' => null, 'lastname' => 'Canaugan', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'silvino.temu@gov.ph', 'firstname' => 'Silvino', 'middlename' => null, 'lastname' => 'Vacalares', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'bernandino.temu@gov.ph', 'firstname' => 'Bernandino', 'middlename' => null, 'lastname' => 'Bete', 'role' => 'enforcer', 'contact_number' => null],
-            ['email' => 'joveneil.temu@gov.ph', 'firstname' => 'Joveneil', 'middlename' => 'Medio', 'lastname' => 'Badoles', 'role' => 'enforcer', 'contact_number' => null],
+            // RTMO enforcer personnel list (imported from RTMO_Enforcers_Personnel_List.xlsx)
+            ['email' => 'neil.rtmo@gov.ph', 'firstname' => 'Neil', 'middlename' => 'Francis', 'lastname' => 'Gagno', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'kyle.rtmo@gov.ph', 'firstname' => 'Kyle', 'middlename' => null, 'lastname' => 'Galagnara', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'john.rtmo@gov.ph', 'firstname' => 'John', 'middlename' => 'Raymond', 'lastname' => 'Omega', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'billy.rtmo@gov.ph', 'firstname' => 'Billy', 'middlename' => 'Jun', 'lastname' => 'Tecson', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'jay.rtmo@gov.ph', 'firstname' => 'Jay', 'middlename' => 'Rom', 'lastname' => 'Canaugan', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'rene.rtmo@gov.ph', 'firstname' => 'Rene', 'middlename' => null, 'lastname' => 'Talasan', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'jayrom.rtmo@gov.ph', 'firstname' => 'Jayrom', 'middlename' => null, 'lastname' => 'Canaugan', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'silvino.rtmo@gov.ph', 'firstname' => 'Silvino', 'middlename' => null, 'lastname' => 'Vacalares', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'bernandino.rtmo@gov.ph', 'firstname' => 'Bernandino', 'middlename' => null, 'lastname' => 'Bete', 'role' => 'enforcer', 'contact_number' => null],
+            ['email' => 'joveneil.rtmo@gov.ph', 'firstname' => 'Joveneil', 'middlename' => 'Medio', 'lastname' => 'Badoles', 'role' => 'enforcer', 'contact_number' => null],
         ];
 
         $now = now();
@@ -346,19 +346,19 @@ class DatabaseSeeder extends Seeder
     {
         return [
             ['Juan', 'Reyes', 'Dela Cruz', 'L123456789', '2027-12-31', '1985-05-15', 'Male', 'Professional', 'A,B,B1,B2', 'juan.delacruz@example.ph', '09171111111', 'Purok 3, Barangay Carmen, Cagayan de Oro City, Misamis Oriental'],
-            ['Maria', 'Lopez', 'Santos', 'L987654321', '2028-03-20', '1990-08-22', 'Female', 'Non-Professional', 'A,B', 'maria.santos@example.ph', '09171111112', 'Purok 5, Barangay Poblacion, El Salvador City, Misamis Oriental'],
+            ['Maria', 'Lopez', 'Santos', 'L987654321', '2028-03-20', '1990-08-22', 'Female', 'Non-Professional', 'A,B', 'maria.santos@example.ph', '09171111112', 'Purok 5, Barangay Poblacion, Opol Mis. Or., Misamis Oriental'],
             ['Pedro', 'Cruz', 'Garcia', 'L456789123', '2027-11-10', '1982-03-10', 'Male', 'Professional', 'A,B,B1,B2,C', 'pedro.garcia@example.ph', '09171111113', '12 Quezon Avenue, Barangay Pala-o, Iligan City, Lanao del Norte'],
             ['Ana', 'Reyes', 'Lopez', 'L789123456', '2029-07-18', '1995-12-05', 'Female', 'Non-Professional', 'A,B', 'ana.lopez@example.ph', '09171111114', '45 Velez Street, Barangay Nazareth, Cagayan de Oro City, Misamis Oriental'],
             ['Ramon', 'Santos', 'Fernandez', 'L321654987', '2026-09-25', '1988-06-30', 'Male', 'Professional', 'A,B,C,D', 'ramon.fernandez@example.ph', '09171111115', 'Purok 2, Barangay Poblacion, Gingoog City, Misamis Oriental'],
-            ['Elena', 'Garcia', 'Rivera', 'L654987321', '2030-01-14', '1992-11-18', 'Female', 'Professional', 'A,B', 'elena.rivera@example.ph', '09171111116', 'Purok 7, Barangay Molugan, El Salvador City, Misamis Oriental'],
+            ['Elena', 'Garcia', 'Rivera', 'L654987321', '2030-01-14', '1992-11-18', 'Female', 'Professional', 'A,B', 'elena.rivera@example.ph', '09171111116', 'Purok 7, Barangay Molugan, Opol Mis. Or., Misamis Oriental'],
             ['Victor', 'Lim', 'Reyes', 'L147258369', '2027-05-08', '1980-09-25', 'Male', 'Professional', 'A,B,C', 'victor.reyes@example.ph', '09171111117', '8 Sayre Highway, Barangay Poblacion, Valencia City, Bukidnon'],
             ['Cecilia', 'Tan', 'Cruz', 'L369258147', '2026-12-03', '1998-04-12', 'Female', 'Non-Professional', 'A', 'cecilia.cruz@example.ph', '09171111118', 'Purok 1, Barangay Casisang, Malaybalay City, Bukidnon'],
             ['Benjamin', 'Ong', 'Tan', 'L741852963', '2028-10-22', '1987-07-08', 'Male', 'Professional', 'A,B,B1,B2', 'benjamin.tan@example.ph', '09171111119', '23 Corrales Avenue, Barangay Gusa, Cagayan de Oro City, Misamis Oriental'],
             ['Natalie', 'Go', 'Ong', 'L852963741', '2030-06-17', '1993-02-28', 'Female', 'Professional', 'A,B', 'natalie.ong@example.ph', '09171111120', '17 Mahayahay Road, Barangay Mahayahay, Iligan City, Lanao del Norte'],
-            ['Gregory', 'Sy', 'Ramos', 'L963741852', '2026-08-30', '1984-10-14', 'Male', 'Professional', 'A,B,C', 'gregory.ramos@example.ph', '09171111121', 'Purok 4, Barangay Sinaloc, El Salvador City, Misamis Oriental'],
+            ['Gregory', 'Sy', 'Ramos', 'L963741852', '2026-08-30', '1984-10-14', 'Male', 'Professional', 'A,B,C', 'gregory.ramos@example.ph', '09171111121', 'Purok 4, Barangay Sinaloc, Opol Mis. Or., Misamis Oriental'],
             ['Angela', 'Uy', 'Mercado', 'L159753486', '2028-04-05', '1991-01-20', 'Female', 'Non-Professional', 'A,B', 'angela.mercado@example.ph', '09171111122', 'Purok 6, Barangay Lurogan, Valencia City, Bukidnon'],
             ['Roberto', 'Chua', 'Diaz', 'L357159852', '2027-02-11', '1979-08-04', 'Male', 'Professional', 'A,B,B1,B2', 'roberto.diaz@example.ph', '09171111123', '31 Tiano Brothers Street, Barangay Lapasan, Cagayan de Oro City, Misamis Oriental'],
-            ['Katrina', 'Villanueva', 'Roxas', 'L258147369', '2029-11-19', '1996-06-22', 'Female', 'Non-Professional', 'A,B', 'katrina.roxas@example.ph', '09171111124', 'Purok 2, Barangay Hinigdaan, El Salvador City, Misamis Oriental'],
+            ['Katrina', 'Villanueva', 'Roxas', 'L258147369', '2029-11-19', '1996-06-22', 'Female', 'Non-Professional', 'A,B', 'katrina.roxas@example.ph', '09171111124', 'Purok 2, Barangay Hinigdaan, Opol Mis. Or., Misamis Oriental'],
             ['Michael', 'Tan', 'Lim', 'L951753852', '2026-05-28', '1986-03-17', 'Male', 'Professional', 'A,B,C', 'michael.lim@example.ph', '09171111125', '9 Fortich Street, Barangay Sumpong, Malaybalay City, Bukidnon'],
         ];
     }
@@ -377,10 +377,10 @@ class DatabaseSeeder extends Seeder
         }
 
         $sampleAddresses = [
-            'Purok 1, Barangay Poblacion, El Salvador City, Misamis Oriental',
+            'Purok 1, Barangay Poblacion, Opol Mis. Or., Misamis Oriental',
             'Purok 3, Barangay Carmen, Cagayan de Oro City, Misamis Oriental',
             '14 Rizal Street, Barangay Lapasan, Cagayan de Oro City, Misamis Oriental',
-            'Purok 5, Barangay Molugan, El Salvador City, Misamis Oriental',
+            'Purok 5, Barangay Molugan, Opol Mis. Or., Misamis Oriental',
             '20 Osmena Street, Barangay Pala-o, Iligan City, Lanao del Norte',
             'Purok 2, Barangay Poblacion, Gingoog City, Misamis Oriental',
         ];
@@ -470,7 +470,7 @@ class DatabaseSeeder extends Seeder
             'Executive Building – City Hall Lobby',
             'Zone 2 Fabri',
             'City Road – San Francisco de Asis',
-            'Z1 TEMU Office',
+            'Z1 RTMO Office',
             'St. Joseph Academy',
         ];
 
@@ -863,7 +863,7 @@ class DatabaseSeeder extends Seeder
         foreach ($enforcers as $enforcer) {
             $rows[] = [
                 'user_id' => $enforcer->user_id,
-                'title' => 'Welcome to TEMU',
+                'title' => 'Welcome to RTMO',
                 'message' => 'Your mobile app account is ready. Use it to issue tickets and log attendance.',
                 'type' => 'announcement',
                 'is_read' => false,

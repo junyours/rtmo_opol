@@ -59,7 +59,9 @@ import {
 import { useAlert } from '../components/ui/AlertProvider';
 import { useAuth } from '../contexts/AuthContext';
 
-const API_BASE_URL = 'https://ivory-gerbil-502781.hostingersite.com';
+const API_BASE_URL =
+    import.meta.env.VITE_API_URL;
+
 const ITEMS_PER_PAGE = 20;
 
 const ROLE_OPTIONS = [

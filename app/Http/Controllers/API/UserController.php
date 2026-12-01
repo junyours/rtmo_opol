@@ -277,7 +277,7 @@ class UserController extends Controller
 
             NotificationService::notifyUser(
                 $user->user_id,
-                'Welcome to TEMU',
+                'Welcome to RTMO',
                 "Your {$roleLabel} account has been created. Check your email for login credentials.",
                 Notification::TYPE_USER_CREATED,
                 'user',

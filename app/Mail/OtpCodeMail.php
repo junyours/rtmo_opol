@@ -46,10 +46,10 @@ class OtpCodeMail extends Mailable
     private function subjectForPurpose(): string
     {
         return match ($this->purpose) {
-            OtpCode::PURPOSE_LOGIN          => 'Your TEMU sign-in code',
-            OtpCode::PURPOSE_PASSWORD_RESET => 'Your TEMU password reset code',
-            OtpCode::PURPOSE_DEVICE_SWITCH  => 'Your TEMU device switch code',
-            default                         => 'Your TEMU verification code',
+            OtpCode::PURPOSE_LOGIN          => 'Your RTMO sign-in code',
+            OtpCode::PURPOSE_PASSWORD_RESET => 'Your RTMO password reset code',
+            OtpCode::PURPOSE_DEVICE_SWITCH  => 'Your RTMO device switch code',
+            default                         => 'Your RTMO verification code',
         };
     }
 
@@ -57,11 +57,11 @@ class OtpCodeMail extends Mailable
     {
         return match ($this->purpose) {
             OtpCode::PURPOSE_LOGIN =>
-                'Use this code to finish signing in to TEMU.',
+                'Use this code to finish signing in to RTMO.',
             OtpCode::PURPOSE_PASSWORD_RESET =>
-                'Use this code to reset your TEMU password.',
+                'Use this code to reset your RTMO password.',
             OtpCode::PURPOSE_DEVICE_SWITCH =>
-                'Use this code to move your TEMU account to a new device. ' .
+                'Use this code to move your RTMO account to a new device. ' .
                 'Signing in on the new device will sign out your previous device, ' .
                 "and you won't be able to switch devices again for 12 hours.",
             default =>

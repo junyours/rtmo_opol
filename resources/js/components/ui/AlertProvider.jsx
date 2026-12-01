@@ -157,7 +157,7 @@ const AlertPopup = ({ popup, onClose }) => {
         <>
             <style>{POPUP_CSS}</style>
             <div
-                className="temu-popup-backdrop"
+                className="rtmo-popup-backdrop"
                 onMouseDown={(e) => {
                     if (e.target === e.currentTarget) {
                         onClose(isConfirm ? false : true);
@@ -165,28 +165,28 @@ const AlertPopup = ({ popup, onClose }) => {
                 }}
             >
                 <div
-                    className="temu-popup-card"
+                    className="rtmo-popup-card"
                     role="dialog"
                     aria-modal="true"
                     onMouseDown={(e) => e.stopPropagation()}
                 >
                     <button
                         type="button"
-                        className="temu-popup-close"
+                        className="rtmo-popup-close"
                         onClick={() => onClose(isConfirm ? false : true)}
                         aria-label="Close"
                     >
                         <X className="w-4 h-4" />
                     </button>
                     <div
-                        className="temu-popup-icon"
+                        className="rtmo-popup-icon"
                         style={{ backgroundColor: variant.bg, color: variant.color }}
                     >
                         <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="temu-popup-title">{popup.title}</h3>
-                    <p className="temu-popup-message">{popup.message}</p>
-                    <div className="temu-popup-actions">
+                    <h3 className="rtmo-popup-title">{popup.title}</h3>
+                    <p className="rtmo-popup-message">{popup.message}</p>
+                    <div className="rtmo-popup-actions">
                         {isConfirm && (
                             <Button
                                 type="button"
@@ -221,26 +221,26 @@ const ToastStack = ({ toasts, onDismiss }) => {
     return (
         <>
             <style>{TOAST_CSS}</style>
-            <div className="temu-toast-stack">
+            <div className="rtmo-toast-stack">
                 {toasts.map((t) => {
                     const variant = VARIANTS[t.variant] || VARIANTS.info;
                     const Icon = variant.Icon;
                     return (
                         <div
                             key={t.id}
-                            className="temu-toast-card"
+                            className="rtmo-toast-card"
                             style={{ borderLeftColor: variant.color }}
                         >
                             <div
-                                className="temu-toast-icon"
+                                className="rtmo-toast-icon"
                                 style={{ backgroundColor: variant.bg, color: variant.color }}
                             >
                                 <Icon className="w-4 h-4" />
                             </div>
-                            <p className="temu-toast-message">{t.message}</p>
+                            <p className="rtmo-toast-message">{t.message}</p>
                             <button
                                 type="button"
-                                className="temu-toast-close"
+                                className="rtmo-toast-close"
                                 onClick={() => onDismiss(t.id)}
                                 aria-label="Dismiss"
                             >
@@ -255,27 +255,27 @@ const ToastStack = ({ toasts, onDismiss }) => {
 };
 
 const POPUP_CSS = `
-  @keyframes temu-popup-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes temu-popup-card-in {
+  @keyframes rtmo-popup-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rtmo-popup-card-in {
     from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
     to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   }
-  .temu-popup-backdrop {
+  .rtmo-popup-backdrop {
     position: fixed; inset: 0; z-index: 9999;
     background: rgba(15, 23, 42, 0.55);
     backdrop-filter: blur(3px);
-    animation: temu-popup-backdrop-in 160ms ease-out both;
+    animation: rtmo-popup-backdrop-in 160ms ease-out both;
   }
-  .temu-popup-card {
+  .rtmo-popup-card {
     position: fixed; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
     width: 420px; max-width: calc(100vw - 2rem);
     background: #ffffff; border-radius: 16px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
     padding: 28px 24px 20px; text-align: center;
-    animation: temu-popup-card-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: rtmo-popup-card-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .temu-popup-close {
+  .rtmo-popup-close {
     position: absolute; top: 12px; right: 12px;
     width: 30px; height: 30px;
     display: flex; align-items: center; justify-content: center;
@@ -283,62 +283,62 @@ const POPUP_CSS = `
     border: none; cursor: pointer;
     transition: background 120ms, color 120ms;
   }
-  .temu-popup-close:hover { background: #F1F5F9; color: #1F2937; }
-  .temu-popup-icon {
+  .rtmo-popup-close:hover { background: #F1F5F9; color: #1F2937; }
+  .rtmo-popup-icon {
     width: 56px; height: 56px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 16px;
   }
-  .temu-popup-title {
+  .rtmo-popup-title {
     font-family: 'Oswald', sans-serif;
     font-weight: 600; font-size: 18px;
     color: #16233F; margin: 0 0 6px;
   }
-  .temu-popup-message {
+  .rtmo-popup-message {
     font-family: 'Inter', sans-serif; font-size: 14px;
     line-height: 1.5; color: #475569;
     margin: 0 0 22px;
     white-space: pre-line; word-break: break-word;
   }
-  .temu-popup-actions { display: flex; gap: 10px; }
+  .rtmo-popup-actions { display: flex; gap: 10px; }
 `;
 
 const TOAST_CSS = `
-  @keyframes temu-toast-in {
+  @keyframes rtmo-toast-in {
     from { opacity: 0; transform: translateX(40px) scale(0.95); }
     to   { opacity: 1; transform: translateX(0) scale(1); }
   }
-  .temu-toast-stack {
+  .rtmo-toast-stack {
     position: fixed; top: 16px; right: 16px; z-index: 9998;
     display: flex; flex-direction: column; gap: 8px;
     width: 360px; max-width: calc(100vw - 2rem);
     pointer-events: none;
   }
-  .temu-toast-card {
+  .rtmo-toast-card {
     pointer-events: auto;
     display: flex; align-items: flex-start; gap: 10px;
     background: #ffffff; border-radius: 12px;
     border: 1px solid #E9ECF2; border-left-width: 4px;
     padding: 12px 12px 12px 14px;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-    animation: temu-toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: rtmo-toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .temu-toast-icon {
+  .rtmo-toast-icon {
     width: 30px; height: 30px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .temu-toast-message {
+  .rtmo-toast-message {
     flex: 1; font-family: 'Inter', sans-serif; font-size: 13px;
     line-height: 1.45; color: #1F2937;
     margin: 4px 0 0; word-break: break-word;
     white-space: pre-line;
   }
-  .temu-toast-close {
+  .rtmo-toast-close {
     flex-shrink: 0; width: 24px; height: 24px;
     display: flex; align-items: center; justify-content: center;
     border-radius: 6px; color: #94A3B8;
     background: transparent; border: none; cursor: pointer;
   }
-  .temu-toast-close:hover { background: #F1F5F9; color: #1F2937; }
+  .rtmo-toast-close:hover { background: #F1F5F9; color: #1F2937; }
 `;

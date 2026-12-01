@@ -20,8 +20,7 @@ const ITEMS_PER_PAGE = 20;
 /* ------------------------------------------------------------------ */
 
 const API_BASE_URL =
-    import.meta.env.VITE_API_URL ||
-    'https://ivory-gerbil-502781.hostingersite.com';
+    import.meta.env.VITE_API_URL;
 
 const getImageUrl = (path) => {
     if (!path) return null;

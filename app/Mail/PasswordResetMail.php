@@ -24,7 +24,7 @@ class PasswordResetMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Password Has Been Reset - TEMU Traffic System',
+            subject: 'Your Password Has Been Reset - RTMO Traffic System',
         );
     }
 

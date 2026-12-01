@@ -7,7 +7,7 @@ import OtpInput from '../components/ui/OtpInput';
 import {
   AlertCircle, Mail, ArrowLeft, RefreshCw, Loader2, Lock, Eye, EyeOff, AlertTriangle, Wrench, GraduationCap, ShieldCheck,
 } from 'lucide-react';
-import temuLogo from '../assets/temu-logo.png';
+import rtmoLogo from '../assets/rtmo-logo.png';
 
 const RESEND_COOLDOWN_SECONDS = 45;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -185,11 +185,11 @@ const Login = () => {
 
       {/* Brand bar */}
       <header className="relative z-10 flex items-center gap-4 px-6 sm:px-10 py-5">
-        <img src={temuLogo} alt="City of El Salvador Seal" className="w-14 h-14 drop-shadow-lg" />
+        <img src={rtmoLogo} alt="Opol Misamis Oriental Seal" className="w-14 h-14 drop-shadow-lg" />
         <div>
-          <p className="uppercase tracking-[0.35em] text-[10px] text-[#F0B429] font-['Inter'] font-medium">City of El Salvador</p>
-          <h1 className="text-3xl font-['Oswald'] font-semibold text-white leading-none mt-1">TEMU</h1>
-          <p className="text-[#C7CEDB] text-xs font-['Inter'] mt-1">Traffic Enforcement and Management Unit</p>
+          <p className="uppercase tracking-[0.35em] text-[10px] text-[#F0B429] font-['Inter'] font-medium">Opol Misamis Oriental</p>
+          <h1 className="text-3xl font-['Oswald'] font-semibold text-white leading-none mt-1">RTMO</h1>
+          <p className="text-[#C7CEDB] text-xs font-['Inter'] mt-1">Road Traffic Management Office</p>
         </div>
       </header>
 
@@ -204,7 +204,7 @@ const Login = () => {
             {step === 'credentials' && (
             <div key="c" className={`step-in ${shake ? 'do-shake' : ''}`}>
               <h2 className="text-4xl font-['Oswald'] font-semibold text-[#16233F] tracking-tight">Sign in</h2>
-              <p className="text-sm text-[#64748B] font-['Inter'] mt-2 mb-8">Enter your credentials to access the TEMU dashboard.</p>
+              <p className="text-sm text-[#64748B] font-['Inter'] mt-2 mb-8">Enter your credentials to access the RTMO dashboard.</p>
 
               <form onSubmit={handleSubmitCredentials} className="space-y-2">
                 {error && (
@@ -287,7 +287,7 @@ const Login = () => {
             </div>
           )}
           
-            <p className="text-xs text-[#94A3B8] font-['Inter'] mt-8">&copy; {new Date().getFullYear()} TEMU · El Salvador City, Philippines</p>
+            <p className="text-xs text-[#94A3B8] font-['Inter'] mt-8">&copy; {new Date().getFullYear()} RTMO · Opol Mis. Or., Philippines</p>
           </div>
         </div>
       </main>

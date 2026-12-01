@@ -43,24 +43,7 @@ import {
     ChevronRight,
 } from 'lucide-react';
 import { getReport, exportReport } from '../services/api';
-import {
-    CartesianGrid,
-    Tooltip,
-    Legend,
-    ResponsiveContainer,
-    ComposedChart,
-    Bar,
-    Line,
-    Area,
-    ReferenceLine,
-    LabelList,
-    XAxis,
-    YAxis,
-    PieChart as RePieChart,
-    Pie,
-    Cell,
-} from 'recharts';
-import temuLogo from '../assets/temu-logo.png';
+import rtmoLogo from '../assets/rtmo-logo.png';
 
 /* Small icon helper — declared FIRST so it's available everywhere below */
 const AlertTriangleIcon = (props) => (
@@ -246,42 +229,6 @@ const readApiError = (error) =>
     error?.response?.data?.message ||
     error?.message ||
     'Something went wrong while loading this report.';
-
-/* X-axis label formatter for the daily chart */
-const makeXAxisFormatter = (period) => (row) => {
-    const iso = row?.date;
-    if (!iso) return row?.day_name || '';
-    const d = new Date(iso + 'T00:00:00');
-    if (isNaN(d.getTime())) return iso;
-
-    switch (period) {
-        case 'daily':
-            return d.toLocaleDateString('en-PH', { weekday: 'short' });
-        case 'weekly':
-            return `${d.toLocaleDateString('en-PH', {
-                weekday: 'short',
-            })} ${d.getDate()}`;
-        case 'monthly':
-            return String(d.getDate());
-        case 'yearly':
-            return MONTH_SHORT[d.getMonth()];
-        case 'custom': {
-            const rangeDays = row?.__rangeDays || 0;
-            if (rangeDays && rangeDays <= 31) return String(d.getDate());
-            if (rangeDays && rangeDays <= 180) {
-                return `${d.toLocaleDateString('en-PH', {
-                    weekday: 'short',
-                })} ${d.getDate()}`;
-            }
-            return `${MONTH_SHORT[d.getMonth()]} ${d
-                .getFullYear()
-                .toString()
-                .slice(-2)}`;
-        }
-        default:
-            return row?.day_name || String(d.getDate());
-    }
-};
 
 /* Count-up animation */
 function useCountUp(target, ms = 900) {
@@ -507,11 +454,11 @@ const DeltaBadge = ({ delta }) => {
 /* ------------------------------------------------------------------ */
 
 const makeRefNo = (periodLabel, dateRange) =>
-    `TEMU-${String(periodLabel || 'R').charAt(0).toUpperCase()}-${String(
+    `RTMO-${String(periodLabel || 'R').charAt(0).toUpperCase()}-${String(
         dateRange?.start || '',
     ).replace(/-/g, '')}`;
 
-const PrintStyles = ({ refNo = 'TEMU-R' }) => (
+const PrintStyles = ({ refNo = 'RTMO-R' }) => (
     <style>{`
     .print-report { counter-reset: formpart; }
 
@@ -526,7 +473,7 @@ const PrintStyles = ({ refNo = 'TEMU-R' }) => (
         size: A4 portrait;
         margin: 12mm 11mm 20mm 11mm;
         @bottom-left {
-          content: "FORM TEMU-R1  ·  Ref. ${refNo}";
+          content: "FORM RTMO-R1  ·  Ref. ${refNo}";
           font: 7px Arial, Helvetica, sans-serif; color: #475569;
           border-top: 1.5px solid #16233F; padding-top: 4px; vertical-align: top;
         }
@@ -572,20 +519,6 @@ const PrintStyles = ({ refNo = 'TEMU-R' }) => (
       }
       .print-report, .print-report * { font-family: Arial, Helvetica, sans-serif !important; }
       .print-report table { min-width: 0 !important; }
-
-      /* Charts are rendered at a fixed size while printing (see ChartBox) */
-      .print-report .recharts-wrapper { max-width: 100% !important; margin: 0 auto; }
-      .print-report .recharts-tooltip-wrapper { display: none !important; }
-
-      /* Payment tiles: light, compact, readable */
-      .print-report .navy-stat-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
-      .print-report .navy-stat {
-        background: #ffffff !important; border: 1px solid #16233F !important;
-        border-top: 3px solid #C8202F !important; padding: 6px 8px !important;
-      }
-      .print-report .navy-stat p { color: #111827 !important; margin: 0 !important; }
-      .print-report .navy-stat p:first-child { font-size: 8px !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; color: #475569 !important; }
-      .print-report .navy-stat p:nth-child(2) { font-size: 16px !important; font-weight: 700 !important; color: #16233F !important; }
 
       .print-report, .print-report * {
         box-shadow: none !important;
@@ -652,11 +585,6 @@ const PrintStyles = ({ refNo = 'TEMU-R' }) => (
       .print-report .print-stat { border: 1px solid #16233F !important; padding: 6px 8px !important; background: #ffffff !important; }
       .print-report .print-stat-icon { display: none !important; }
       .print-report .print-stat-value { font-size: 15px !important; color: #16233F !important; }
-
-      .print-report .recharts-surface { overflow: visible !important; }
-      .print-report .recharts-text { fill: #334155 !important; }
-      .print-report .recharts-cartesian-axis-line,
-      .print-report .recharts-cartesian-grid line { stroke: #cbd5e1 !important; }
 
       .print-break-before { page-break-before: always; break-before: page; }
       .print-break-after { page-break-after: always; break-after: page; }
@@ -731,11 +659,11 @@ const PrintHeader = ({
                 {/* Title row */}
                 <FormRow>
                     <div style={{ width: '74px', borderRight: `1px solid ${FORM_INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}>
-                        <img src={temuLogo} alt="TEMU" style={{ width: '58px', height: '58px', objectFit: 'contain' }} />
+                        <img src={rtmoLogo} alt="RTMO" style={{ width: '58px', height: '58px', objectFit: 'contain' }} />
                     </div>
                     <div style={{ flex: 1, borderRight: `1px solid ${FORM_INK}`, padding: '6px 10px' }}>
                         <div style={{ fontSize: '7.5px', letterSpacing: '2.5px', textTransform: 'uppercase', color: '#64748B' }}>
-                            City of El Salvador · Traffic Enforcement and Management Unit
+                            Opol Misamis Oriental · Road Traffic Management Office
                         </div>
                         <div style={{ fontSize: '17px', fontWeight: 800, color: FORM_INK, letterSpacing: '0.5px', marginTop: '3px' }}>
                             TRAFFIC ENFORCEMENT REPORT
@@ -744,7 +672,7 @@ const PrintHeader = ({
                     </div>
                     <div style={{ width: '128px', padding: '6px 8px' }}>
                         <div style={{ fontSize: '6.5px', letterSpacing: '1px', textTransform: 'uppercase', color: '#64748B' }}>Form No.</div>
-                        <div style={{ fontSize: '13px', fontWeight: 800, color: '#C8202F' }}>TEMU-R1</div>
+                        <div style={{ fontSize: '13px', fontWeight: 800, color: '#C8202F' }}>RTMO-R1</div>
                         <div style={{ fontSize: '6.5px', letterSpacing: '1px', textTransform: 'uppercase', color: '#64748B', marginTop: '4px' }}>Reference No.</div>
                         <div style={{ fontSize: '9.5px', fontWeight: 700, color: FORM_INK }}>{refNo}</div>
                     </div>
@@ -858,10 +786,10 @@ const PrintNarrative = ({
             <div style={{ padding: '7px 9px', borderBottom: `1px solid ${FORM_INK}` }}>
                 <p style={para}>
                     This {String(periodLabel).toLowerCase()} presents the traffic violations recorded, the enforcement
-                    activity and the fines collected by the Traffic Enforcement and Management Unit (TEMU) of the City
-                    of El Salvador for the period {range} ({rangeDays} day(s)).
+                    activity and the fines collected by the Road Traffic Management Office (RTMO) of the City
+                    of Opol for the period {range} ({rangeDays} day(s)).
                     {includeArchived ? ' Archived records are included in the figures.' : ''} It was generated from the
-                    TEMU Command Center records on{' '}
+                    RTMO Command Center records on{' '}
                     {generatedAt.toLocaleString('en-PH', { dateStyle: 'long', timeStyle: 'short' })} and is intended
                     for official monitoring, planning and accountability.
                 </p>
@@ -901,7 +829,7 @@ const PrintNotes = ({ generatedAt, includeArchived }) => {
             <FormBar><span>BASIS OF PREPARATION</span></FormBar>
             <div style={{ padding: '6px 9px' }}>
                 <p style={small}>
-                    Figures reflect the records held in the TEMU Command Center as of{' '}
+                    Figures reflect the records held in the RTMO Command Center as of{' '}
                     {generatedAt.toLocaleString('en-PH', { dateStyle: 'long', timeStyle: 'short' })}
                     {includeArchived ? ', including archived records' : ', excluding archived records'}. Payments,
                     cancellations or corrections recorded after this time are not reflected. Percentages are rounded and
@@ -922,20 +850,20 @@ const PrintNotes = ({ generatedAt, includeArchived }) => {
 const PrintEndFooter = ({ refNo, generatedAt }) => (
     <div className="print-only print-avoid-break" style={{ marginTop: '12px', borderTop: `2px solid ${FORM_INK}`, paddingTop: '6px' }}>
         <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-            <img src={temuLogo} alt="" style={{ width: '30px', height: '30px', objectFit: 'contain' }} />
+            <img src={rtmoLogo} alt="" style={{ width: '30px', height: '30px', objectFit: 'contain' }} />
             <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '9px', fontWeight: 700, color: FORM_INK, letterSpacing: '0.4px' }}>
-                    Traffic Enforcement and Management Unit · City of El Salvador
+                    Road Traffic Management Office · Opol Misamis Oriental
                 </div>
                 <div style={{ fontSize: '8px', color: '#475569', lineHeight: 1.5, marginTop: '2px' }}>
-                    This report was generated by the TEMU Command Center and is valid only as an unaltered, complete
+                    This report was generated by the RTMO Command Center and is valid only as an unaltered, complete
                     document. For questions or corrections, please contact the issuing office and quote the reference
                     number below.
                 </div>
             </div>
             <div style={{ textAlign: 'right', fontSize: '8px', color: '#475569', lineHeight: 1.5 }}>
                 <div>Ref. No. <strong style={{ color: FORM_INK }}>{refNo}</strong></div>
-                <div>Form TEMU-R1</div>
+                <div>Form RTMO-R1</div>
                 <div>{generatedAt.toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div>
             </div>
         </div>
@@ -1181,46 +1109,6 @@ const PaymentMethodRow = ({ method, count, total, maxTotal }) => {
     );
 };
 
-/* ResponsiveContainer measures the screen layout and collapses in print preview,
-   so while printing we render the chart at a fixed A4-friendly size. */
-const ChartBox = ({ printing, height, printWidth = 680, printHeight, children }) =>
-    printing ? (
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-            {React.cloneElement(children, {
-                width: printWidth,
-                height: printHeight || Math.min(height, 300),
-            })}
-        </div>
-    ) : (
-        <ResponsiveContainer width="100%" height={height}>
-            {children}
-        </ResponsiveContainer>
-    );
-
-const ChartTooltip = ({ active, payload, label }) => {
-    if (!active || !payload?.length) return null;
-    return (
-        <div className="rounded-lg border border-[#E9ECF2] bg-white px-3 py-2 shadow-lg">
-            <p className="mb-1 text-xs font-semibold text-[#16233F]">{label}</p>
-            {payload.map((entry) => (
-                <p key={entry.dataKey} className="text-xs text-[#64748B]">
-                    <span
-                        className="inline-block h-2 w-2 rounded-full align-middle"
-                        style={{ backgroundColor: entry.color }}
-                    />
-                    <span className="ml-1.5">{entry.name}: </span>
-                    <span className="font-medium text-[#1F2937]">
-                        {entry.dataKey === 'total_fines' ||
-                            entry.dataKey === 'collected'
-                            ? formatCurrency(entry.value)
-                            : entry.value}
-                    </span>
-                </p>
-            ))}
-        </div>
-    );
-};
-
 /* ------------------------------------------------------------------ */
 /* Summary table (replaces the old stat-card strip)                    */
 /* ------------------------------------------------------------------ */
@@ -1373,17 +1261,51 @@ const SummaryTable = ({ summary, rangeDays, focusTile, onFocus }) => {
     );
 };
 
-const NavyStat = ({ label, value, prefix = '', suffix = '', accent, sub }) => (
-    <div className="navy-stat rounded-xl bg-[#16233F] text-white p-5 border-t-4 border-[#F0B429]">
-        <p className="text-xs text-[#C7CEDB] mb-2">{label}</p>
-        <p
-            className="text-3xl font-['Oswald'] font-semibold tabular-nums leading-none"
-            style={{ color: accent }}
-        >
-            <AnimatedValue value={value} prefix={prefix} suffix={suffix} />
+const PaymentSummaryTable = ({ rows }) => (
+    <section className="bg-white rounded-xl border border-[#E3E7EE] overflow-hidden print-card">
+        <div className="no-print flex items-center gap-3 px-5 py-3 border-b border-[#E3E7EE] bg-[#F8F9FB]">
+            <h2 className="font-['Oswald'] font-medium text-sm uppercase tracking-[0.14em] text-[#16233F] flex items-center gap-2">
+                <Wallet className="w-4 h-4 text-[#16233F]" />
+                Payment summary
+            </h2>
+        </div>
+        <p className="print-only print-note" style={{ padding: '6px 8px 0' }}>
+            Summary of payments received in the period: net collections, number of payments, average payment and refunded or voided amounts.
         </p>
-        {sub && <p className="text-[11px] text-[#8D98B3] mt-2">{sub}</p>}
-    </div>
+        <div className="overflow-x-auto">
+            <table className="w-full min-w-[480px]">
+                <thead>
+                    <tr className="border-b-2 border-[#E3E7EE] bg-white">
+                        <th className="text-left px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B] w-[38%]">
+                            Metric
+                        </th>
+                        <th className="text-right px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]" style={{ textAlign: 'right' }}>
+                            Value
+                        </th>
+                        <th className="text-left px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                            Context
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((r) => (
+                        <tr key={r.label} className="border-b border-[#F3F4F6] last:border-0 hover:bg-[#F8F9FB] transition-colors">
+                            <td className="px-5 py-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="w-1 h-6 rounded-full shrink-0" style={{ background: r.color }} />
+                                    <span className="text-sm font-medium text-[#1F2937]">{r.label}</span>
+                                </div>
+                            </td>
+                            <td className="px-5 py-3 text-right font-['Oswald'] text-xl font-semibold tabular-nums text-[#16233F]" style={{ textAlign: 'right' }}>
+                                {r.display}
+                            </td>
+                            <td className="px-5 py-3 text-xs text-[#64748B]">{r.sub || '—'}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
 );
 
 const PaymentsSection = ({ paymentsSummary }) => {
@@ -1421,40 +1343,37 @@ const PaymentsSection = ({ paymentsSummary }) => {
 
     return (
         <div className="space-y-6">
-            <div className="navy-stat-grid grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <NavyStat
-                    label="Net Collected"
-                    value={net_collected}
-                    prefix="₱"
-                    accent="#5FD28C"
-                    sub={
-                        refunded_total > 0
-                            ? `Gross ${formatCurrency(
-                                total_collected,
-                            )} − refunds ${formatCurrency(refunded_total)}`
-                            : undefined
-                    }
-                />
-                <NavyStat
-                    label="Payments Received"
-                    value={payments_count}
-                    accent="#F0B429"
-                    sub={`${unique_tickets} unique ${unique_tickets === 1 ? 'ticket' : 'tickets'
-                        }`}
-                />
-                <NavyStat
-                    label="Average Payment"
-                    value={average_payment}
-                    prefix="₱"
-                    accent="#C7CEDB"
-                />
-                <NavyStat
-                    label="Refunded / Voided"
-                    value={refunded_total}
-                    prefix="₱"
-                    accent="#F3A6AD"
-                />
-            </div>
+            <PaymentSummaryTable
+                rows={[
+                    {
+                        label: 'Net Collected',
+                        color: '#1E8449',
+                        display: formatCurrency(net_collected),
+                        sub:
+                            refunded_total > 0
+                                ? `Gross ${formatCurrency(total_collected)} − refunds ${formatCurrency(refunded_total)}`
+                                : 'Total payments received',
+                    },
+                    {
+                        label: 'Payments Received',
+                        color: '#F0B429',
+                        display: Number(payments_count).toLocaleString(),
+                        sub: `${unique_tickets} unique ${unique_tickets === 1 ? 'ticket' : 'tickets'}`,
+                    },
+                    {
+                        label: 'Average Payment',
+                        color: '#3B5170',
+                        display: formatCurrency(average_payment),
+                        sub: 'Per payment received',
+                    },
+                    {
+                        label: 'Refunded / Voided',
+                        color: '#C8202F',
+                        display: formatCurrency(refunded_total),
+                        sub: refunded_total > 0 ? 'Deducted from gross collections' : 'No refunds or voids',
+                    },
+                ]}
+            />
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <div className="bg-white rounded-sm border border-[#16233F]/70 p-6 shadow-[3px_3px_0_0_rgba(22,35,63,0.08)]">
@@ -1592,34 +1511,6 @@ const PaymentsSection = ({ paymentsSummary }) => {
 /* Period / compare pickers                                            */
 /* ------------------------------------------------------------------ */
 
-const DailyTooltip = ({ active, payload }) => {
-    if (!active || !payload?.length) return null;
-    const row = payload[0].payload || {};
-    const items = [
-        ['Tickets', toNumber(row.tickets_count), COLORS.navy, false],
-        ['Fines issued', toNumber(row.total_fines), COLORS.amber, true],
-        ['Collected', toNumber(row.collected), COLORS.green, true],
-    ];
-    return (
-        <div className="min-w-[180px] rounded-lg border border-[#DDE3EC] bg-white px-3.5 py-3 shadow-xl">
-            <p className="mb-2 border-b border-[#E9ECF2] pb-2 text-xs font-semibold text-[#16233F]">
-                {row.date ? formatLongDate(row.date) : row.day_name}
-            </p>
-            {items.map(([name, value, color, money]) => (
-                <p key={name} className="flex items-center justify-between gap-6 py-0.5 text-xs text-[#64748B]">
-                    <span className="flex items-center gap-1.5">
-                        <span className="inline-block h-2 w-2 rounded-full" style={{ background: color }} />
-                        {name}
-                    </span>
-                    <span className="font-semibold tabular-nums text-[#1F2937]">
-                        {money ? formatCurrency(value) : value}
-                    </span>
-                </p>
-            ))}
-        </div>
-    );
-};
-
 const ChartStatsStrip = ({ stats }) => {
     const cells = [
         {
@@ -1661,36 +1552,124 @@ const ChartStatsStrip = ({ stats }) => {
     );
 };
 
-const DailyFiguresTable = ({ rows, stats }) => {
-    if (!rows.length || rows.length > 31) return null;
+/* Plain-language description of the daily figures (replaces the old chart) */
+const DailyNarrative = ({ rows, stats, rangeDays }) => {
+    const n = toNumber;
+    const activeDays = rows.filter((r) => n(r.tickets_count) > 0);
+    const quietDays = rows.length - activeDays.length;
+    const peakRow = rows.find((r) => r.date === stats.peakDate);
+    const bestCollect = rows.reduce(
+        (best, r) => (n(r.collected) > n(best?.collected) ? r : best),
+        rows[0],
+    );
+
+    const lines = [
+        `Over ${rangeDays} day(s), ${stats.totalTickets} ticket(s) were issued, an average of ${stats.avg.toFixed(1)} per day, with fines issued of ${formatCurrency(stats.totalFines)}.`,
+    ];
+
+    if (stats.peakCount > 0) {
+        lines.push(
+            `The busiest day was ${formatLongDate(stats.peakDate)}, with ${stats.peakCount} ticket(s) and ${formatCurrency(n(peakRow?.total_fines))} in fines issued.`,
+        );
+        if (quietDays > 0)
+            lines.push(`${quietDays} day(s) in the period had no tickets issued.`);
+    } else {
+        lines.push('No tickets were issued in this period.');
+    }
+
+    if (stats.totalCollected > 0) {
+        const pct =
+            stats.totalFines > 0
+                ? ` — ${Math.round((stats.totalCollected / stats.totalFines) * 100)}% of the fines issued`
+                : '';
+        lines.push(`Collections totaled ${formatCurrency(stats.totalCollected)}${pct}.`);
+        lines.push(
+            `The highest collection was on ${formatLongDate(bestCollect?.date)}, at ${formatCurrency(n(bestCollect?.collected))}.`,
+        );
+    } else {
+        lines.push('No payments were collected in this period.');
+    }
+
+    const gap = stats.totalFines - stats.totalCollected;
+    if (stats.totalFines > 0 && gap > 0)
+        lines.push(`Fines issued exceeded collections by ${formatCurrency(gap)} during the period.`);
+    else if (stats.totalFines > 0)
+        lines.push('Collections matched or exceeded the fines issued during the period.');
+
     return (
-        <div className="print-only" style={{ marginTop: '10px' }}>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th style={{ textAlign: 'right' }}>Tickets</th>
-                        <th style={{ textAlign: 'right' }}>Fines issued</th>
-                        <th style={{ textAlign: 'right' }}>Collected</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {rows.map((r) => (
-                        <tr key={r.date}>
-                            <td>{formatShortDate(r.date)}</td>
-                            <td style={{ textAlign: 'right' }}>{toNumber(r.tickets_count)}</td>
-                            <td style={{ textAlign: 'right' }}>{formatCurrency(toNumber(r.total_fines))}</td>
-                            <td style={{ textAlign: 'right' }}>{formatCurrency(toNumber(r.collected))}</td>
+        <ul className="mb-5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#1F2937] marker:text-[#16233F]">
+            {lines.map((l, i) => (
+                <li key={i}>{l}</li>
+            ))}
+        </ul>
+    );
+};
+
+const DAILY_PER_PAGE = 10;
+
+const DailyFiguresTable = ({ rows, stats }) => {
+    const [page, setPage] = useState(1);
+    useEffect(() => {
+        setPage(1);
+    }, [rows]);
+
+    if (!rows.length) return null;
+    const tooMany = rows.length > 31;
+    const shown = tooMany
+        ? rows.filter((r) => toNumber(r.tickets_count) > 0 || toNumber(r.collected) > 0)
+        : rows;
+    /* 10 per page on screen; every row while printing (ITEMS_PER_PAGE is expanded then) */
+    const perPage = ITEMS_PER_PAGE > SCREEN_PER_PAGE ? ITEMS_PER_PAGE : DAILY_PER_PAGE;
+    const totalPages = Math.max(1, Math.ceil(shown.length / perPage));
+    const safePage = Math.min(page, totalPages);
+    const pageRows = shown.slice((safePage - 1) * perPage, safePage * perPage);
+    const right = { textAlign: 'right' };
+    const th = 'px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]';
+    const td = 'px-3 py-2 text-sm tabular-nums';
+    return (
+        <div>
+            {tooMany && (
+                <p className="mb-2 text-xs text-[#64748B]">
+                    Showing only the {shown.length} day(s) with activity, out of {rows.length}.
+                </p>
+            )}
+            <div className="overflow-x-auto border border-[#E3E7EE]">
+                <table className="w-full min-w-[480px]">
+                    <thead>
+                        <tr className="border-b-2 border-[#E3E7EE] bg-[#F8F9FB]">
+                            <th className={`${th} text-left`}>Date</th>
+                            <th className={`${th} text-right`} style={right}>Tickets</th>
+                            <th className={`${th} text-right`} style={right}>Fines issued</th>
+                            <th className={`${th} text-right`} style={right}>Collected</th>
                         </tr>
-                    ))}
-                    <tr style={{ fontWeight: 700 }}>
-                        <td>Total</td>
-                        <td style={{ textAlign: 'right' }}>{stats.totalTickets}</td>
-                        <td style={{ textAlign: 'right' }}>{formatCurrency(stats.totalFines)}</td>
-                        <td style={{ textAlign: 'right' }}>{formatCurrency(stats.totalCollected)}</td>
-                    </tr>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {pageRows.map((r) => (
+                            <tr key={r.date} className="border-b border-[#F3F4F6]">
+                                <td className={`${td} text-[#1F2937]`}>{formatShortDate(r.date)}</td>
+                                <td className={`${td} text-right`} style={right}>{toNumber(r.tickets_count)}</td>
+                                <td className={`${td} text-right`} style={right}>{formatCurrency(toNumber(r.total_fines))}</td>
+                                <td className={`${td} text-right text-[#1E8449]`} style={right}>{formatCurrency(toNumber(r.collected))}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                    <tfoot>
+                        <tr className="bg-[#F8F9FB] font-semibold">
+                            <td className={`${td} text-[#16233F]`}>Total</td>
+                            <td className={`${td} text-right`} style={right}>{stats.totalTickets}</td>
+                            <td className={`${td} text-right`} style={right}>{formatCurrency(stats.totalFines)}</td>
+                            <td className={`${td} text-right`} style={right}>{formatCurrency(stats.totalCollected)}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <MiniPager
+                page={safePage}
+                onPageChange={setPage}
+                total={shown.length}
+                perPage={perPage}
+                label="days"
+            />
         </div>
     );
 };
@@ -1784,6 +1763,61 @@ const CompareRangePicker = ({ value, onChange, disabled }) => (
         />
     </div>
 );
+
+/* ------------------------------------------------------------------ */
+/* CSV tidy-up: consistent quoting, Excel-friendly BOM, "Total Fine" last */
+/* ------------------------------------------------------------------ */
+
+const parseCsv = (text) => {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+            if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+            else if (c === '"') inQuotes = false;
+            else cell += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(cell); cell = ''; }
+        else if (c === '\n' || c === '\r') {
+            if (c === '\r' && text[i + 1] === '\n') i++;
+            row.push(cell); rows.push(row); row = []; cell = '';
+        } else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+};
+
+const toCsvCell = (v) => {
+    const s = String(v ?? '');
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+const isTotalFineHeader = (cell) =>
+    /^total[\s_-]*fines?\b/i.test(String(cell || '').trim());
+
+/* Moves the "Total Fine" column to the end of every table block in the file. */
+const arrangeCsv = (rawText) => {
+    const rows = parseCsv(rawText.replace(/^\uFEFF/, ''));
+    let col = -1;
+    const out = rows.map((row) => {
+        const blank = row.every((c) => String(c).trim() === '');
+        if (blank) { col = -1; return row; }
+        if (col === -1) {
+            const idx = row.findIndex(isTotalFineHeader);
+            if (idx === -1) return row;
+            col = idx;
+        }
+        if (col >= row.length) return row;
+        const copy = row.slice();
+        const [moved] = copy.splice(col, 1);
+        copy.push(moved);
+        return copy;
+    });
+    return '\uFEFF' + out.map((r) => r.map(toCsvCell).join(',')).join('\r\n') + '\r\n';
+};
 
 /* ================================================================== */
 /* Page                                                                */
@@ -1918,7 +1952,6 @@ const Reports = () => {
     const [includeArchived, setIncludeArchived] = useState(false);
     const [showFilters, setShowFilters] = useState(false);
     const [focusTile, setFocusTile] = useState(null);
-    const [printing, setPrinting] = useState(false);
 
     const [violationsView, setViolationsView] = useState('list');
     const [violatorsView, setViolatorsView] = useState('list');
@@ -2018,7 +2051,6 @@ const Reports = () => {
             saved = { violationsView, violatorsView, enforcersView };
             ITEMS_PER_PAGE = 100000;
             flushSync(() => {
-                setPrinting(true);
                 setViolationsView('list');
                 setViolatorsView('list');
                 setEnforcersView('list');
@@ -2031,7 +2063,6 @@ const Reports = () => {
         const after = () => {
             ITEMS_PER_PAGE = SCREEN_PER_PAGE;
             flushSync(() => {
-                setPrinting(false);
                 if (saved) {
                     setViolationsView(saved.violationsView);
                     setViolatorsView(saved.violatorsView);
@@ -2074,13 +2105,14 @@ const Reports = () => {
                 ...range,
                 include_archived: includeArchived ? 1 : undefined,
             });
-            const blob = new Blob([response.data], {
+            const rawCsv = await response.data.text();
+            const blob = new Blob([arrangeCsv(rawCsv)], {
                 type: 'text/csv;charset=utf-8;',
             });
             url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `temu_report_${range.start_date}_to_${range.end_date}.csv`;
+            link.download = `rtmo_report_${range.start_date}_to_${range.end_date}.csv`;
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -2241,11 +2273,6 @@ const Reports = () => {
         };
     }, [dailyChartData]);
 
-    const xAxisFormatter = useMemo(
-        () => makeXAxisFormatter(period),
-        [period],
-    );
-
     const periodLabel =
         PERIODS.find((p) => p.key === period)?.label + ' Report' || 'Report';
 
@@ -2402,7 +2429,7 @@ const Reports = () => {
                 <span className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#16233F] via-[#C8202F] to-[#F0B429]" />
                 <div className="relative">
                     <p className="text-[11px] uppercase tracking-[0.3em] text-[#F0B429] mb-1.5">
-                        TEMU Command Center · Official Records
+                        RTMO Command Center · Official Records
                     </p>
                     <h1 className="text-4xl font-['Oswald'] font-semibold tracking-tight">
                         Reports &amp; Analytics
@@ -2553,9 +2580,9 @@ const Reports = () => {
                                         onFocus={setFocusTile}
                                     />
 
-                                    {/* FULL-WIDTH CHART */}
+                                    {/* DAILY FIGURES — written out instead of charted */}
                                     <section className="bg-white border-t-4 border-[#16233F] rounded-b-xl p-6 shadow-sm print-card">
-                                        <SectionHeader note={`Daily trend of tickets issued (bars), fines issued and amounts collected (lines) over ${rangeDays} day(s). The average is ${chartStats.avg.toFixed(1)} ticket(s) per day.${chartStats.peakCount > 0 ? ` The peak was ${formatLongDate(chartStats.peakDate)} with ${chartStats.peakCount} ticket(s).` : ''} The table below the chart gives the exact daily figures.`}
+                                        <SectionHeader note={`Daily account of tickets issued, fines issued and amounts collected over ${rangeDays} day(s). The average is ${chartStats.avg.toFixed(1)} ticket(s) per day.${chartStats.peakCount > 0 ? ` The peak was ${formatLongDate(chartStats.peakDate)} with ${chartStats.peakCount} ticket(s).` : ''} The table gives the exact daily figures.`}
                                             icon={BarChart3}
                                             color={COLORS.navy}
                                         >
@@ -2570,135 +2597,13 @@ const Reports = () => {
                                         ) : (
                                             <>
                                                 <ChartStatsStrip stats={chartStats} />
-                                                <ChartBox printing={printing} height={400} printHeight={300}>
-                                                    <ComposedChart
-                                                        data={dailyChartData}
-                                                        margin={{ top: 22, right: 4, left: 0, bottom: 4 }}
-                                                        barCategoryGap="24%"
-                                                    >
-                                                        <defs>
-                                                            <linearGradient id="gradTickets" x1="0" y1="0" x2="0" y2="1">
-                                                                <stop offset="0%" stopColor="#2F4778" />
-                                                                <stop offset="100%" stopColor={COLORS.navy} />
-                                                            </linearGradient>
-                                                            <linearGradient id="gradFines" x1="0" y1="0" x2="0" y2="1">
-                                                                <stop offset="0%" stopColor={COLORS.amber} stopOpacity={0.4} />
-                                                                <stop offset="100%" stopColor={COLORS.amber} stopOpacity={0.02} />
-                                                            </linearGradient>
-                                                        </defs>
-                                                        <CartesianGrid strokeDasharray="2 4" stroke="#DDE3EC" vertical={false} />
-                                                        <XAxis
-                                                            dataKey="date"
-                                                            tickFormatter={xAxisFormatter}
-                                                            tick={{ fontSize: 12, fill: COLORS.slate }}
-                                                            axisLine={{ stroke: '#B8C1D1' }}
-                                                            tickLine={false}
-                                                            interval="preserveStartEnd"
-                                                            minTickGap={16}
-                                                            tickMargin={8}
-                                                        />
-                                                        <YAxis
-                                                            yAxisId="left"
-                                                            allowDecimals={false}
-                                                            width={44}
-                                                            tick={{ fontSize: 12, fill: COLORS.slate }}
-                                                            axisLine={false}
-                                                            tickLine={false}
-                                                            label={{ value: 'Tickets', angle: -90, position: 'insideLeft', offset: 10, style: { fontSize: 11, fill: COLORS.slate, letterSpacing: 1 } }}
-                                                        />
-                                                        <YAxis
-                                                            yAxisId="right"
-                                                            orientation="right"
-                                                            width={58}
-                                                            tickFormatter={formatCompactCurrency}
-                                                            tick={{ fontSize: 12, fill: COLORS.slate }}
-                                                            axisLine={false}
-                                                            tickLine={false}
-                                                            label={{ value: 'Amount (₱)', angle: 90, position: 'insideRight', offset: 4, style: { fontSize: 11, fill: COLORS.slate, letterSpacing: 1 } }}
-                                                        />
-                                                        <Tooltip
-                                                            content={<DailyTooltip />}
-                                                            cursor={{ fill: COLORS.navy, fillOpacity: 0.05 }}
-                                                        />
-                                                        <Legend
-                                                            verticalAlign="top"
-                                                            align="right"
-                                                            iconType="circle"
-                                                            iconSize={8}
-                                                            wrapperStyle={{ fontSize: 12, paddingBottom: 14 }}
-                                                        />
-                                                        {dailyChartData.length > 1 && chartStats.avg > 0 && (
-                                                            <ReferenceLine
-                                                                yAxisId="left"
-                                                                y={chartStats.avg}
-                                                                stroke={COLORS.slate}
-                                                                strokeDasharray="5 4"
-                                                                label={{ value: `Avg ${chartStats.avg.toFixed(1)}/day`, position: 'insideTopLeft', fontSize: 10, fill: COLORS.slate }}
-                                                            />
-                                                        )}
-                                                        <Bar
-                                                            yAxisId="left"
-                                                            dataKey="tickets_count"
-                                                            name="Tickets"
-                                                            fill={COLORS.navy}
-                                                            radius={[4, 4, 0, 0]}
-                                                            maxBarSize={56}
-                                                            isAnimationActive={!printing}
-                                                        >
-                                                            {dailyChartData.map((row) => (
-                                                                <Cell
-                                                                    key={row.date}
-                                                                    fill={
-                                                                        chartStats.peakCount > 0 && row.date === chartStats.peakDate
-                                                                            ? COLORS.red
-                                                                            : 'url(#gradTickets)'
-                                                                    }
-                                                                />
-                                                            ))}
-                                                            {dailyChartData.length <= 14 && (
-                                                                <LabelList
-                                                                    dataKey="tickets_count"
-                                                                    position="top"
-                                                                    formatter={(v) => (v > 0 ? v : '')}
-                                                                    style={{ fontSize: 11, fontWeight: 600, fill: COLORS.navy }}
-                                                                />
-                                                            )}
-                                                        </Bar>
-                                                        <Area
-                                                            yAxisId="right"
-                                                            type="monotone"
-                                                            dataKey="total_fines"
-                                                            name="Fines issued"
-                                                            stroke={COLORS.amber}
-                                                            strokeWidth={2.5}
-                                                            fill="url(#gradFines)"
-                                                            dot={false}
-                                                            activeDot={{ r: 5 }}
-                                                            isAnimationActive={!printing}
-                                                        />
-                                                        <Line
-                                                            yAxisId="right"
-                                                            type="monotone"
-                                                            dataKey="collected"
-                                                            name="Collected"
-                                                            stroke={COLORS.green}
-                                                            strokeWidth={2.5}
-                                                            dot={{ r: 3, strokeWidth: 2, fill: '#fff' }}
-                                                            activeDot={{ r: 5 }}
-                                                            isAnimationActive={!printing}
-                                                        />
-                                                    </ComposedChart>
-                                                </ChartBox>
-                                                <p className="mt-2 text-[11px] text-[#64748B]">
-                                                    <span className="mr-1 inline-block h-2 w-2 align-middle" style={{ background: COLORS.red }} />
-                                                    Highlighted bar marks the peak day. Dashed line shows the average tickets per day.
-                                                </p>
+                                                <DailyNarrative rows={dailyChartData} stats={chartStats} rangeDays={rangeDays} />
                                                 <DailyFiguresTable rows={dailyChartData} stats={chartStats} />
                                             </>
                                         )}
                                     </section>
 
-                                    {/* FULL-WIDTH STATUS DONUT */}
+                                    {/* STATUS DISTRIBUTION — written out instead of a donut */}
                                     <section className="bg-[#F6F1E4] rounded-xl p-6 print-card">
                                         <SectionHeader note={`Breakdown of the ${weeklyStatusTotal} ticket(s) by current status: issued, paid, and archived. Percentages are computed on the total shown.`}
                                             icon={TrendingUp}
@@ -2709,89 +2614,44 @@ const Reports = () => {
                                         {weeklyStatusData.length === 0 ? (
                                             <EmptyState message="No data available." />
                                         ) : (
-                                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                                                <div className="lg:col-span-5">
-                                                    <ChartBox printing={printing} height={260} printHeight={210}>
-                                                        <RePieChart>
-                                                            <Pie
-                                                                data={weeklyStatusData}
-                                                                dataKey="value"
-                                                                isAnimationActive={!printing}
-                                                                nameKey="name"
-                                                                innerRadius={55}
-                                                                outerRadius={90}
-                                                                paddingAngle={2}
-                                                                onClick={(d) =>
-                                                                    setFocusTile(
-                                                                        focusTile === d.key
-                                                                            ? null
-                                                                            : d.key,
-                                                                    )
-                                                                }
-                                                                style={{ cursor: 'pointer' }}
+                                            <>
+                                                <p className="mb-4 text-sm leading-relaxed text-[#1F2937]">
+                                                    Of the {weeklyStatusTotal.toLocaleString()} ticket(s) in this period,{' '}
+                                                    {(() => {
+                                                        const top = weeklyStatusData.reduce((a, b) => (b.value > a.value ? b : a));
+                                                        const pct = Math.round((top.value / weeklyStatusTotal) * 100);
+                                                        return `the largest share is ${STATUS_META[top.key].label.toLowerCase()} with ${top.value.toLocaleString()} ticket(s) (${pct}%).`;
+                                                    })()}
+                                                </p>
+                                                <ul className="space-y-3">
+                                                    {weeklyStatusData.map((entry) => {
+                                                        const meta = STATUS_META[entry.key];
+                                                        const share = Math.round((entry.value / weeklyStatusTotal) * 100);
+                                                        const blurb = {
+                                                            issued: 'recorded and awaiting payment or action.',
+                                                            paid: 'settled through a recorded payment.',
+                                                            archived: 'moved to the archive.',
+                                                        }[entry.key];
+                                                        const active = focusTile === entry.key;
+                                                        return (
+                                                            <li
+                                                                key={entry.key}
+                                                                onClick={() => setFocusTile(active ? null : entry.key)}
+                                                                className={`flex cursor-pointer items-start gap-3 rounded-md border bg-white/70 px-4 py-3 transition-colors ${active ? 'border-[#16233F]' : 'border-transparent hover:border-[#16233F]/30'}`}
                                                             >
-                                                                {weeklyStatusData.map((entry) => (
-                                                                    <Cell
-                                                                        key={entry.key}
-                                                                        fill={STATUS_META[entry.key].color}
-                                                                        fillOpacity={
-                                                                            !focusTile || focusTile === entry.key
-                                                                                ? 1
-                                                                                : 0.3
-                                                                        }
-                                                                        stroke={
-                                                                            focusTile === entry.key
-                                                                                ? '#16233F'
-                                                                                : 'none'
-                                                                        }
-                                                                        strokeWidth={2}
-                                                                    />
-                                                                ))}
-                                                            </Pie>
-                                                            <Tooltip content={<ChartTooltip />} />
-                                                        </RePieChart>
-                                                    </ChartBox>
-                                                </div>
-                                                <div className="lg:col-span-7">
-                                                    <ul className="space-y-3">
-                                                        {weeklyStatusData.map((entry) => {
-                                                            const meta = STATUS_META[entry.key];
-                                                            const share =
-                                                                weeklyStatusTotal > 0
-                                                                    ? Math.round((entry.value / weeklyStatusTotal) * 100)
-                                                                    : 0;
-                                                            return (
-                                                                <li key={entry.key} className="flex items-center gap-3">
-                                                                    <span
-                                                                        className="w-3 h-3 rounded-full flex-shrink-0"
-                                                                        style={{ background: meta.color }}
-                                                                    />
-                                                                    <span className="text-sm text-[#1F2937] flex-1">
-                                                                        {meta.label}
-                                                                    </span>
-                                                                    <span className="text-sm font-semibold text-[#1F2937] tabular-nums">
-                                                                        {entry.value}
-                                                                    </span>
-                                                                    <span className="text-xs text-[#64748B] w-12 text-right tabular-nums">
-                                                                        {share}%
-                                                                    </span>
-                                                                </li>
-                                                            );
-                                                        })}
-                                                    </ul>
-                                                    <p className="text-xs text-[#64748B] mt-4 text-center">
-                                                        Showing{' '}
-                                                        <span className="font-semibold text-[#16233F] tabular-nums">
-                                                            {weeklyStatusData.length}
-                                                        </span>{' '}
-                                                        {weeklyStatusData.length === 1 ? 'status' : 'statuses'} ·{' '}
-                                                        <span className="font-semibold text-[#16233F] tabular-nums">
-                                                            <AnimatedValue value={weeklyStatusTotal} />
-                                                        </span>{' '}
-                                                        total tickets
-                                                    </p>
-                                                </div>
-                                            </div>
+                                                                <span
+                                                                    className="mt-1.5 h-3 w-3 shrink-0 rounded-full"
+                                                                    style={{ background: meta.color }}
+                                                                />
+                                                                <p className="flex-1 text-sm text-[#1F2937]">
+                                                                    <strong>{meta.label}:</strong>{' '}
+                                                                    {entry.value.toLocaleString()} ticket(s), {share}% of the total — {blurb}
+                                                                </p>
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                            </>
                                         )}
                                     </section>
 

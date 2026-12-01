@@ -36,7 +36,7 @@ export default defineConfig({
         },
         proxy: {
             '/api': {
-                target: 'https://ivory-gerbil-502781.hostingersite.com',
+                target: 'http://localhost:8000',
                 changeOrigin: true,
             },
         },

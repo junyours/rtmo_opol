@@ -283,7 +283,7 @@ class AuthController extends Controller
     }
 
     /**
-     * "john.doe@temu.gov.ph" → "j***e@temu.gov.ph"
+     * "john.doe@rtmo.gov.ph" → "j***e@rtmo.gov.ph"
      */
     private function maskEmail(string $email): string
     {

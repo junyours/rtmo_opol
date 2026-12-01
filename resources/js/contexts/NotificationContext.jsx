@@ -26,8 +26,8 @@ export const useNotifications = () => {
 };
 
 const POLL_INTERVAL_MS = 20 * 1000; // 20 seconds
-const STORAGE_KEY_PREFIX = "temu_notifications_";
-const LAST_SEEN_PREFIX = "temu_notifications_last_seen_";
+const STORAGE_KEY_PREFIX = "rtmo_notifications_";
+const LAST_SEEN_PREFIX = "rtmo_notifications_last_seen_";
 const MAX_CACHED = 300;
 
 // ---------- helpers ----------
@@ -81,10 +81,10 @@ export const NotificationProvider = ({ children }) => {
   const [lastSyncAt, setLastSyncAt] = useState(null);
   const [newToasts, setNewToasts] = useState([]);
   const [soundEnabled, setSoundEnabled] = useState(() => {
-    return localStorage.getItem("temu_notif_sound") === "true";
+    return localStorage.getItem("rtmo_notif_sound") === "true";
   });
   const [toastEnabled, setToastEnabled] = useState(() => {
-    return localStorage.getItem("temu_notif_toast") !== "false";
+    return localStorage.getItem("rtmo_notif_toast") !== "false";
   });
 
   const latestServerTimeRef = useRef(null);
@@ -114,11 +114,11 @@ export const NotificationProvider = ({ children }) => {
 
   // ---------- sound & toast prefs ----------
   useEffect(() => {
-    localStorage.setItem("temu_notif_sound", String(soundEnabled));
+    localStorage.setItem("rtmo_notif_sound", String(soundEnabled));
   }, [soundEnabled]);
 
   useEffect(() => {
-    localStorage.setItem("temu_notif_toast", String(toastEnabled));
+    localStorage.setItem("rtmo_notif_toast", String(toastEnabled));
   }, [toastEnabled]);
 
   // ---------- play sound ----------

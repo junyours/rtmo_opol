@@ -23,7 +23,7 @@ import {
   ScanFace,
   ChevronDown,
 } from 'lucide-react';
-import temuLogo from '../../assets/temu-logo.png';
+import rtmoLogo from '../../assets/rtmo-logo.png';
 import NotificationBell from '../notifications/NotificationBell';
 
 const RAIL = 76;   // collapsed width (px)
@@ -108,7 +108,7 @@ const NAV_GROUPS = [
 /* Group expansion persistence                                         */
 /* ------------------------------------------------------------------ */
 
-const EXPANDED_KEY = 'temu-sidebar-expanded-groups';
+const EXPANDED_KEY = 'rtmo-sidebar-expanded-groups';
 
 const loadExpandedGroups = () => {
   try {
@@ -142,7 +142,7 @@ const Layout = ({ children }) => {
   // Rail pin state
   const [pinned, setPinned] = useState(() => {
     try {
-      return localStorage.getItem('temu-sidebar-pinned') === '1';
+      return localStorage.getItem('rtmo-sidebar-pinned') === '1';
     } catch {
       return false;
     }
@@ -157,7 +157,7 @@ const Layout = ({ children }) => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('temu-sidebar-pinned', pinned ? '1' : '0');
+      localStorage.setItem('rtmo-sidebar-pinned', pinned ? '1' : '0');
     } catch {
       /* ignore */
     }
@@ -363,17 +363,17 @@ const Layout = ({ children }) => {
             }`}
         >
           <img
-            src={temuLogo}
-            alt="City of El Salvador Seal"
+            src={rtmoLogo}
+            alt="Opol Misamis Oriental Seal"
             className="w-11 h-11 flex-shrink-0 drop-shadow"
           />
           {open && (
             <div className="flex-1 min-w-0">
               <h1 className="text-xl font-['Oswald'] font-semibold text-white leading-none tracking-wide">
-                TEMU
+                RTMO
               </h1>
               <p className="text-[11px] text-[#8D98B3] font-['Inter'] mt-1 truncate">
-                El Salvador City
+                Opol Mis. Or.
               </p>
             </div>
           )}
@@ -614,9 +614,9 @@ const Layout = ({ children }) => {
           >
             <Menu className="w-6 h-6" />
           </button>
-          <img src={temuLogo} alt="" className="w-8 h-8" />
+          <img src={rtmoLogo} alt="" className="w-8 h-8" />
           <span className="font-['Oswald'] font-semibold tracking-wide">
-            TEMU
+            RTMO
           </span>
         </div>
         <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">

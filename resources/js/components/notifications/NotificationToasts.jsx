@@ -30,11 +30,11 @@ const NotificationToasts = () => {
   return (
     <div className="fixed top-4 right-4 z-[3000] flex flex-col gap-2 max-w-[380px] w-[calc(100vw-2rem)] pointer-events-none">
       <style>{`
-        @keyframes temu-toast-in {
+        @keyframes rtmo-toast-in {
           from { opacity: 0; transform: translateX(40px) scale(0.95); }
           to   { opacity: 1; transform: translateX(0) scale(1); }
         }
-        .temu-toast { animation: temu-toast-in 0.3s ease-out; }
+        .rtmo-toast { animation: rtmo-toast-in 0.3s ease-out; }
       `}</style>
 
       {newToasts.map((toast) => {
@@ -44,7 +44,7 @@ const NotificationToasts = () => {
         return (
           <div
             key={toast.notification_id}
-            className="temu-toast pointer-events-auto bg-white rounded-xl shadow-2xl border border-[#E9ECF2] overflow-hidden"
+            className="rtmo-toast pointer-events-auto bg-white rounded-xl shadow-2xl border border-[#E9ECF2] overflow-hidden"
           >
             <div className="flex items-start gap-3 p-3.5">
               <div

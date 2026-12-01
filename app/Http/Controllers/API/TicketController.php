@@ -621,7 +621,9 @@ class TicketController extends Controller
 
             // ── Insights (computed server-side) ───────────────────────
             $ticketsByDay  = $this->buildTicketsByDay();
-            $topViolations = $this->buildTopViolations(90, 3);
+            $topViolations = $this->buildTopViolations(90, 5);
+            $topLocations  = $this->buildTopLocations(90, 5);
+            $byHour        = $this->buildTicketsByHour(90);
             $trend         = $this->buildTrendInsight($monthlyData);
             $status        = $this->buildStatusInsight(
                 (int) $paidTickets,
@@ -652,6 +654,9 @@ class TicketController extends Controller
                 'tickets_by_month'  => $monthlyData,
                 'tickets_by_day'    => $ticketsByDay,
                 'top_violations'    => $topViolations,
+                'top_locations'     => $topLocations,
+                'by_hour'           => $byHour,
+                'insights_days'     => 90,
                 'trend'             => $trend,
                 'status'            => $status,
             ]);
@@ -672,6 +677,9 @@ class TicketController extends Controller
                 'tickets_by_month'  => [],
                 'tickets_by_day'    => [],
                 'top_violations'    => [],
+                'top_locations'     => [],
+                'by_hour'           => [],
+                'insights_days'     => 90,
                 'trend'             => null,
                 'status'            => null,
             ]);
@@ -711,26 +719,98 @@ class TicketController extends Controller
      * Top-N violation types by ticket count over the last $days days.
      * Excludes archived tickets so totals match the rest of the payload.
      */
-    private function buildTopViolations(int $days = 90, int $limit = 3): array
+    private function buildTopViolations(int $days = 90, int $limit = 5): array
     {
         try {
-            return DB::table('ticket_violations as tv')
+            $window = fn () => DB::table('ticket_violations as tv')
                 ->join('violation_types as vt', 'vt.violation_id', '=', 'tv.violation_id')
                 ->join('tickets as t', 't.ticket_id', '=', 'tv.ticket_id')
                 ->where('t.is_archived', false)
-                ->where('t.created_at', '>=', now()->subDays($days))
+                ->where('t.created_at', '>=', now()->subDays($days));
+
+            // Share is measured against ALL violations in the window, not just the top N.
+            $totalLines = (int) $window()->count();
+
+            return $window()
                 ->select('vt.violation_name as name', DB::raw('COUNT(*) as count'))
                 ->groupBy('vt.violation_name')
                 ->orderByDesc('count')
                 ->limit($limit)
                 ->get()
                 ->map(fn ($r) => [
-                    'name'  => (string) $r->name,
-                    'count' => (int) $r->count,
+                    'name'      => (string) $r->name,
+                    'count'     => (int) $r->count,
+                    'share_pct' => $totalLines ? (int) round($r->count / $totalLines * 100) : 0,
                 ])
                 ->all();
         } catch (\Throwable $e) {
             Log::warning('Top violations query failed: ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    /**
+     * Top-N locations by ticket count over the last $days days.
+     * Location is free text, so it is trimmed before grouping.
+     */
+    private function buildTopLocations(int $days = 90, int $limit = 5): array
+    {
+        try {
+            $base = fn () => Ticket::query()
+                ->where('is_archived', false)
+                ->where('created_at', '>=', now()->subDays($days))
+                ->whereNotNull('location')
+                ->where('location', '!=', '');
+
+            $total = (int) $base()->count();
+
+            return $base()
+                ->selectRaw('TRIM(location) as name, COUNT(*) as c')
+                ->groupByRaw('TRIM(location)')
+                ->orderByDesc('c')
+                ->limit($limit)
+                ->get()
+                ->map(fn ($r) => [
+                    'name'      => (string) $r->name,
+                    'count'     => (int) $r->c,
+                    'share_pct' => $total ? (int) round($r->c / $total * 100) : 0,
+                ])
+                ->all();
+        } catch (\Throwable $e) {
+            Log::warning('Top locations query failed: ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    /**
+     * Tickets per hour of day (0-23, zero-filled) from when the violation happened.
+     */
+    private function buildTicketsByHour(int $days = 90): array
+    {
+        try {
+            $rows = Ticket::query()
+                ->selectRaw('HOUR(violation_datetime) as h, COUNT(*) as c')
+                ->where('is_archived', false)
+                ->where('created_at', '>=', now()->subDays($days))
+                ->whereNotNull('violation_datetime')
+                ->groupBy('h')
+                ->pluck('c', 'h');
+
+            if ($rows->isEmpty()) {
+                return [];
+            }
+
+            $out = [];
+            for ($h = 0; $h < 24; $h++) {
+                $out[] = [
+                    'hour'    => $h,
+                    'label'   => date('gA', mktime($h, 0, 0)),
+                    'tickets' => (int) ($rows[$h] ?? 0),
+                ];
+            }
+            return $out;
+        } catch (\Throwable $e) {
+            Log::warning('Tickets by hour query failed: ' . $e->getMessage());
             return [];
         }
     }

@@ -17,7 +17,7 @@ import {
   Loader2,
   RefreshCw,
 } from 'lucide-react';
-import temuLogo from '../assets/temu-logo.png';
+import rtmoLogo from '../assets/rtmo-logo.png';
 
 const RESEND_COOLDOWN_SECONDS = 45;
 
@@ -192,15 +192,15 @@ const ForgotPassword = () => {
         />
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-12 text-center">
           <img
-            src={temuLogo}
-            alt="City of El Salvador Seal"
+            src={rtmoLogo}
+            alt="Opol Misamis Oriental Seal"
             className="w-32 h-32 mb-6"
           />
           <p className="uppercase tracking-[0.35em] text-xs text-[#F0B429] font-['Inter'] mb-3">
-            City of El Salvador
+            Opol Misamis Oriental
           </p>
           <h1 className="text-5xl font-['Oswald'] font-semibold text-white tracking-tight mb-4">
-            TEMU
+            RTMO
           </h1>
           <p className="text-[#C7CEDB] font-['Inter'] max-w-xs leading-relaxed">
             Password recovery is protected by a one-time code sent to your
@@ -214,12 +214,12 @@ const ForgotPassword = () => {
         <div className="w-full max-w-md">
           <div className="lg:hidden flex flex-col items-center text-center mb-8">
             <img
-              src={temuLogo}
-              alt="City of El Salvador Seal"
+              src={rtmoLogo}
+              alt="Opol Misamis Oriental Seal"
               className="w-20 h-20 mb-3"
             />
             <h1 className="text-3xl font-['Oswald'] font-semibold text-[#16233F]">
-              TEMU
+              RTMO
             </h1>
           </div>
 
@@ -259,7 +259,7 @@ const ForgotPassword = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@temu.gov.ph"
+                    placeholder="admin@rtmo.gov.ph"
                     required
                     autoFocus
                     className="w-full focus-visible:ring-[#F0B429]"
@@ -284,7 +284,7 @@ const ForgotPassword = () => {
               </form>
 
               <p className="text-center text-xs text-[#94A3B8] font-['Inter'] mt-8">
-                &copy; {new Date().getFullYear()} TEMU · El Salvador City,
+                &copy; {new Date().getFullYear()} RTMO · Opol Mis. Or.,
                 Philippines
               </p>
             </>

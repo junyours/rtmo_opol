@@ -29,7 +29,7 @@ import {
   Building,
   Ticket,
 } from "lucide-react";
-import temuLogo from "../assets/temu-logo.png";
+import rtmoLogo from "../assets/rtmo-logo.png";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
@@ -193,16 +193,16 @@ const PublicTicket = () => {
         <div className="flex items-center justify-between mb-6 bg-white rounded-xl shadow-sm p-4 border border-[#E9ECF2]">
           <div className="flex items-center gap-3">
             <img
-              src={temuLogo}
-              alt="TEMU Logo"
+              src={rtmoLogo}
+              alt="RTMO Logo"
               className="w-12 h-12 rounded-lg"
             />
             <div>
               <h1 className="text-xl font-['Oswald'] font-semibold text-[#16233F]">
-                TEMU
+                RTMO
               </h1>
               <p className="text-xs text-[#64748B] font-['Inter']">
-                Traffic Enforcement and Management Unit
+                Road Traffic Management Office
               </p>
             </div>
           </div>
@@ -462,13 +462,13 @@ const PublicTicket = () => {
             {/* Footer */}
             <div className="text-center pt-4 border-t border-[#E9ECF2]">
               <p className="text-xs text-[#94A3B8] font-['Inter']">
-                This is an official traffic violation ticket issued by TEMU El
+                This is an official traffic violation ticket issued by RTMO El
                 Salvador City
               </p>
               <div className="flex items-center justify-center gap-4 mt-2">
                 <div className="flex items-center gap-1 text-xs text-[#94A3B8] font-['Inter']">
                   <Building className="w-3 h-3" />
-                  El Salvador City
+                  Opol Mis. Or.
                 </div>
                 <div className="flex items-center gap-1 text-xs text-[#94A3B8] font-['Inter']">
                   <Phone className="w-3 h-3" />
@@ -476,7 +476,7 @@ const PublicTicket = () => {
                 </div>
                 <div className="flex items-center gap-1 text-xs text-[#94A3B8] font-['Inter']">
                   <Mail className="w-3 h-3" />
-                  temu@elsalvador.gov.ph
+                  rtmo@elsalvador.gov.ph
                 </div>
               </div>
             </div>
@@ -486,11 +486,11 @@ const PublicTicket = () => {
         {/* Footer */}
         <div className="text-center mt-6">
           <p className="text-xs text-[#94A3B8] font-['Inter']">
-            &copy; {new Date().getFullYear()} TEMU - Traffic Enforcement and
+            &copy; {new Date().getFullYear()} RTMO - Traffic Enforcement and
             Management Unit
           </p>
           <p className="text-xs text-[#94A3B8] font-['Inter']">
-            El Salvador City, Philippines
+            Opol Mis. Or., Philippines
           </p>
         </div>
       </div>

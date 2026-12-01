@@ -337,48 +337,48 @@ const NotificationBell = ({ variant = "light" }) => {
     return (
         <div className="relative">
             <style>{`
-        @keyframes temu-bell-shake {
+        @keyframes rtmo-bell-shake {
           0%, 100% { transform: rotate(0); }
           10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
           20%, 40%, 60%, 80% { transform: rotate(10deg); }
         }
-        .temu-bell-shake { animation: temu-bell-shake 1.2s ease-in-out; }
+        .rtmo-bell-shake { animation: rtmo-bell-shake 1.2s ease-in-out; }
 
-        @keyframes temu-modal-in {
+        @keyframes rtmo-modal-in {
           from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
           to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
         }
-        @keyframes temu-modal-out {
+        @keyframes rtmo-modal-out {
           from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
           to   { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
         }
 
-        @keyframes temu-backdrop-in {
+        @keyframes rtmo-backdrop-in {
           from { opacity: 0; }
           to   { opacity: 1; }
         }
-        @keyframes temu-backdrop-out {
+        @keyframes rtmo-backdrop-out {
           from { opacity: 1; }
           to   { opacity: 0; }
         }
 
-        .temu-backdrop-enter { animation: temu-backdrop-in 220ms ease-out both; }
-        .temu-backdrop-exit { animation: temu-backdrop-out 180ms ease-in both; }
+        .rtmo-backdrop-enter { animation: rtmo-backdrop-in 220ms ease-out both; }
+        .rtmo-backdrop-exit { animation: rtmo-backdrop-out 180ms ease-in both; }
 
-        .temu-modal-enter {
-          animation: temu-modal-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        .rtmo-modal-enter {
+          animation: rtmo-modal-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
           will-change: opacity, transform;
         }
-        .temu-modal-exit {
-          animation: temu-modal-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+        .rtmo-modal-exit {
+          animation: rtmo-modal-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
           will-change: opacity, transform;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .temu-backdrop-enter,
-          .temu-backdrop-exit,
-          .temu-modal-enter,
-          .temu-modal-exit {
+          .rtmo-backdrop-enter,
+          .rtmo-backdrop-exit,
+          .rtmo-modal-enter,
+          .rtmo-modal-exit {
             animation-duration: 0.001ms !important;
           }
         }
@@ -400,7 +400,7 @@ const NotificationBell = ({ variant = "light" }) => {
                 aria-expanded={open}
             >
                 {unreadCount > 0 ? (
-                    <BellRing className="w-5 h-5 temu-bell-shake" key={unreadCount} />
+                    <BellRing className="w-5 h-5 rtmo-bell-shake" key={unreadCount} />
                 ) : (
                     <Bell className="w-5 h-5" />
                 )}
@@ -420,8 +420,8 @@ const NotificationBell = ({ variant = "light" }) => {
                     <div
                         onClick={handleBackdropClick}
                         className={`fixed inset-0 z-[1999] bg-black/40 backdrop-blur-[2px] ${animState === "enter"
-                                ? "temu-backdrop-enter"
-                                : "temu-backdrop-exit"
+                                ? "rtmo-backdrop-enter"
+                                : "rtmo-backdrop-exit"
                             }`}
                         aria-hidden="true"
                     />
@@ -432,8 +432,8 @@ const NotificationBell = ({ variant = "light" }) => {
                         aria-modal="true"
                         aria-label="Notifications"
                         className={`fixed left-1/2 top-1/2 z-[2000] w-[440px] max-w-[calc(100vw-2rem)] max-h-[min(85vh,720px)] bg-white rounded-2xl shadow-2xl border border-[#E9ECF2] overflow-hidden flex flex-col ${animState === "enter"
-                                ? "temu-modal-enter"
-                                : "temu-modal-exit"
+                                ? "rtmo-modal-enter"
+                                : "rtmo-modal-exit"
                             }`}
                     >
                         <div className="px-5 py-4 border-b border-[#E9ECF2] bg-[#F8F9FA] flex-shrink-0">

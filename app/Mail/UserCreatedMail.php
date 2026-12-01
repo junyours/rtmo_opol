@@ -22,7 +22,7 @@ class UserCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your TEMU Account Has Been Created',
+            subject: 'Your RTMO Account Has Been Created',
         );
     }
 

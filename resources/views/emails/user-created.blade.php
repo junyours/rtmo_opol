@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Your TEMU Account</title>
+    <title>Your RTMO Account</title>
 </head>
 <body style="margin:0; padding:0; background:#F5F6F8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color:#1F2937;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F5F6F8; padding:32px 16px;">
@@ -14,13 +14,13 @@
                     <tr>
                         <td style="background:#16233F; padding:28px 32px;">
                             <p style="margin:0; color:#F0B429; font-size:11px; letter-spacing:2px; text-transform:uppercase;">
-                                City of El Salvador
+                                Opol Misamis Oriental
                             </p>
                             <h1 style="margin:6px 0 0 0; color:#ffffff; font-size:22px; font-weight:700;">
-                                Welcome to TEMU
+                                Welcome to RTMO
                             </h1>
                             <p style="margin:4px 0 0 0; color:#A9B3C9; font-size:13px;">
-                                Traffic Enforcement and Management Unit
+                                Road Traffic Management Office
                             </p>
                         </td>
                     </tr>
@@ -32,7 +32,7 @@
                                 Hi <strong>{{ $user->firstname }}</strong>,
                             </p>
                             <p style="margin:0 0 18px 0; font-size:14px; line-height:1.6; color:#475569;">
-                                Your TEMU account has been created with the role
+                                Your RTMO account has been created with the role
                                 <strong style="color:#16233F;">{{ ucfirst($user->role) }}</strong>.
                                 Use the credentials below to sign in.
                             </p>
@@ -68,7 +68,7 @@
                                         <td style="background:#1E8449; border-radius:8px;">
                                             <a href="{{ $loginUrl }}"
                                                style="display:inline-block; padding:12px 26px; color:#ffffff; text-decoration:none; font-weight:600; font-size:14px;">
-                                                Sign In to TEMU
+                                                Sign In to RTMO
                                             </a>
                                         </td>
                                     </tr>
@@ -85,7 +85,7 @@
                     <tr>
                         <td style="background:#F8F9FA; padding:16px 32px; border-top:1px solid #E9ECF2;">
                             <p style="margin:0; font-size:11px; color:#94A3B8;">
-                                &copy; {{ date('Y') }} TEMU · El Salvador City, Philippines
+                                &copy; {{ date('Y') }} RTMO · Opol Mis. Or., Philippines
                             </p>
                         </td>
                     </tr>

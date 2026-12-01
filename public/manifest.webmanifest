@@ -1,7 +1,7 @@
 {
-  "name": "TEMU",
-  "short_name": "TEMU",
-  "description": "TEMU web app",
+  "name": "RTMO",
+  "short_name": "RTMO",
+  "description": "RTMO web app",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

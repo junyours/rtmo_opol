@@ -61,7 +61,7 @@ import {
 } from "lucide-react";
 import { useAlert } from "../components/ui/AlertProvider";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 const ITEMS_PER_PAGE = 10;
 
 const GENDER_OPTIONS = [

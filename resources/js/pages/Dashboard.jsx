@@ -7,6 +7,8 @@ import {
   TrendingDown, Minus, Check, AlertTriangle, Lightbulb, MapPin, Eye, EyeOff, X,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
+import { ChevronDown } from "lucide-react";
+import AiInsightsPanel from "../components/dashboard/AiInsightsPanel";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell,
@@ -249,6 +251,7 @@ const Dashboard = () => {
   const [filter, setFilter] = useState(null);
   const [range, setRange] = useState(0);
   const [insightsOpen, setInsightsOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const closeBtnRef = useRef(null);
   useEffect(() => {
     if (!insightsOpen) return undefined;
@@ -451,7 +454,7 @@ const Dashboard = () => {
             className="bg-[#F0B429] border-[#F0B429] text-[#16233F] hover:bg-[#F5C54E] hover:text-[#16233F]"
           >
             <Lightbulb className="w-4 h-4 mr-2" />
-            Show insights
+            Generate Insights
           </Button>
           <Button
             onClick={toggleGraphs}
@@ -840,7 +843,7 @@ const Dashboard = () => {
                 <h2 id="insights-title" className="text-2xl font-['Oswald'] font-medium text-[#1F2937] flex items-center gap-2">
                   <Lightbulb className="w-6 h-6 text-[#F0B429]" />Dashboard insights
                 </h2>
-                <p className="text-xs text-[#5F6779] mt-1">Plain-language reading of the figures on this page, updated each time you refresh.</p>
+                <p className="text-xs text-[#5F6779] mt-1">AI analysis of your records, followed by a plain-language reading of the figures on this page.</p>
               </div>
               <button
                 ref={closeBtnRef}
@@ -852,6 +855,19 @@ const Dashboard = () => {
               </button>
             </div>
             <div className="overflow-y-auto p-6">
+              <AiInsightsPanel />
+              <button
+                type="button"
+                onClick={() => setDetailsOpen((v) => !v)}
+                aria-expanded={detailsOpen}
+                className="w-full flex items-center justify-between rounded-lg border border-dashed border-[#CBD5E1] px-4 py-3 text-sm font-medium text-[#16233F] hover:bg-[#F8F9FB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#16233F]"
+              >
+                {detailsOpen ? "Hide Detailed Analysis" : "View Detailed Analysis"}
+                <ChevronDown className={`w-4 h-4 transition-transform ${detailsOpen ? "rotate-180" : ""}`} />
+              </button>
+              {detailsOpen && (
+              <div className="mt-6">
+              <p className="text-xs text-[#5F6779] mb-4">These figures cover all active tickets or the last {win} days. They do not change with the period chosen above.</p>
               {insights.length === 0 ? (
                 <div className="text-center py-12 text-gray-500">No insights yet. They appear once tickets have been issued.</div>
               ) : (
@@ -928,6 +944,8 @@ const Dashboard = () => {
           )}
         
                 </>
+              )}
+              </div>
               )}
             </div>
           </div>

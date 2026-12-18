@@ -6,10 +6,14 @@ import { Button } from '../components/ui/button';
 import OtpInput from '../components/ui/OtpInput';
 import {
   AlertCircle, Mail, ArrowLeft, RefreshCw, Loader2, Lock, Eye, EyeOff, AlertTriangle, Wrench, GraduationCap, ShieldCheck,
+  Download, X, Smartphone,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import rtmoLogo from '../assets/rtmo-logo.png';
 
 const RESEND_COOLDOWN_SECONDS = 45;
+// TODO: replace with your repo. "releases/latest/download/<asset>" always points to the newest release's APK.
+const APK_URL = 'https://github.com/McAi82/RTMOMobile/releases/download/version1/RTMO.apk';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const validateEmail = (v) => (!v ? 'Email is required.' : !EMAIL_RE.test(v.trim()) ? 'Please enter a valid email address.' : null);
 const validatePassword = (v) => (!v ? 'Password is required.' : null);
@@ -96,6 +100,16 @@ const Login = () => {
   const timerRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [pillar, setPillar] = useState(null);
+  const [showApk, setShowApk] = useState(false);
+
+  useEffect(() => {
+    if (!showApk) return;
+    const onKey = (e) => { if (e.key === 'Escape') setShowApk(false); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [showApk]);
 
   const emailError = touchedEmail ? validateEmail(email) : null;
   const passwordError = touchedPassword ? validatePassword(password) : null;
@@ -191,6 +205,10 @@ const Login = () => {
           <h1 className="text-3xl font-['Oswald'] font-semibold text-white leading-none mt-1">RTMO</h1>
           <p className="text-[#C7CEDB] text-xs font-['Inter'] mt-1">Road Traffic Management Office</p>
         </div>
+        <button type="button" onClick={() => setShowApk(true)}
+          className="ml-auto inline-flex items-center gap-2 h-10 px-4 rounded-md bg-[#F0B429] hover:bg-[#F5C242] text-[#16233F] font-['Inter'] font-semibold text-sm shadow-lg transition-all active:scale-[0.97]">
+          <Download className="w-4 h-4" /><span className="hidden sm:inline">Download APK</span><span className="sm:hidden">APK</span>
+        </button>
       </header>
 
       {/* Signal-and-form card, leaning toward the cursor */}
@@ -303,6 +321,40 @@ const Login = () => {
           </button>
         ))}
       </footer>
+
+      {/* Download APK modal */}
+      {showApk && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm step-in"
+          onClick={() => setShowApk(false)} role="dialog" aria-modal="true" aria-labelledby="apk-title">
+          <div className="relative w-full max-w-sm bg-[#F5F6F8] rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,.5)] p-7 text-center"
+            onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => setShowApk(false)} aria-label="Close"
+              className="absolute top-3 right-3 p-1.5 rounded text-[#64748B] hover:text-[#16233F] hover:bg-[#E3E7EE] transition-colors">
+              <X className="w-5 h-5" />
+            </button>
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#FBF1DC] border border-[#F0B429]/40 flex items-center justify-center mb-4">
+              <Smartphone className="w-7 h-7 text-[#92600A]" />
+            </div>
+            <h3 id="apk-title" className="text-3xl font-['Oswald'] font-semibold text-[#16233F] tracking-tight">Download the app</h3>
+            <p className="text-sm text-[#64748B] font-['Inter'] mt-2 mb-5">Scan the QR code with your phone to download the Android APK.</p>
+            <div className="inline-block p-3 bg-white rounded-xl border border-[#E3E7EE]">
+              <QRCodeSVG value={APK_URL} size={176} level="M" />
+            </div>
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-px bg-[#D5DAE3]" />
+              <span className="text-xs text-[#94A3B8] font-['Inter'] uppercase tracking-wider">or</span>
+              <div className="flex-1 h-px bg-[#D5DAE3]" />
+            </div>
+            <a href={APK_URL} target="_blank" rel="noopener noreferrer" download
+              className="flex items-center justify-center w-full h-12 bg-[#16233F] hover:bg-[#1E3158] text-white font-['Inter'] font-semibold text-sm rounded-md transition-all duration-200 active:scale-[0.98]">
+              <Download className="w-4 h-4 mr-2" />Direct download
+            </a>
+            <p className="text-[11px] text-[#94A3B8] font-['Inter'] mt-4 leading-relaxed">
+              Hosted on GitHub. You may need to allow installs from unknown sources on your device.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

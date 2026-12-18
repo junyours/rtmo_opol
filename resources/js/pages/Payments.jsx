@@ -21,7 +21,6 @@ import {
     searchVehicleByPlate,
     getOverduePayments,
 } from '../services/api';
-import MissedDeadlineTab from '../components/payments/MissedDeadlineTab';
 import WarrantVisitTab from '../components/payments/WarrantVisitTab';
 import { DueBadge, DUE_META } from '../components/payments/DueStatus';
 import { getDueState } from '../lib/dueTime';
@@ -255,6 +254,16 @@ const isOverdueTicket = (ticket) => {
     if (!ticket) return false;
     if (ticket.status === 'paid') return false;
     return getDueState(ticket).state === 'overdue';
+};
+
+/**
+ * Ticket is unpaid (balance > 0) AND overdue.
+ */
+const isUnpaidOverdueTicket = (ticket) => {
+    if (!ticket) return false;
+    if (ticket.status === 'paid' || ticket.status === 'dismissed') return false;
+    if (getTicketBalance(ticket) <= 0) return false;
+    return isOverdueTicket(ticket);
 };
 
 /**
@@ -1239,8 +1248,12 @@ const Payments = () => {
     const queryClient = useQueryClient();
     const [tab, setTab] = useState('unpaid');
 
-    // Filter mode inside the Unpaid Tickets view: 'unpaid' | 'history'
-    const [recordMode, setRecordMode] = useState('unpaid');
+    // Filter mode inside the Tickets view: 'all' | 'unpaid' | 'overdue' | 'history'
+    //  - all:     every unpaid ticket (overdue + not overdue)
+    //  - unpaid:  unpaid and NOT overdue
+    //  - overdue: unpaid and overdue
+    //  - history: payment history
+    const [recordMode, setRecordMode] = useState('all');
 
     const [refreshing, setRefreshing] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -1338,14 +1351,6 @@ const Payments = () => {
         enabled: isPaymentHistoryFiltered,
     });
 
-    const { data: overdueCountResponse } = useQuery({
-        queryKey: ['payments-overdue-count'],
-        queryFn: () => getOverduePayments(1, 1),
-        staleTime: 1000 * 60,
-        refetchInterval: 1000 * 60,
-    });
-    const overdueCount = overdueCountResponse?.data?.total || 0;
-
     const { data: warrantCountResponse } = useQuery({
         queryKey: ['payments-warrant', 'count'],
         queryFn: () => getOverduePayments(1, 1, { warrant: 'for_visit' }),
@@ -1361,12 +1366,29 @@ const Payments = () => {
             enabled: !!historyTicketId && isHistoryDialogOpen,
         });
 
-    /* ---------- Derived: Unpaid (not paid & not overdue) ---------- */
-    const allUnpaidTickets = useMemo(() => {
-        let list = getDataArray(pendingResponse);
+    /* ---------- Derived: all unpaid tickets (overdue + not overdue) ---------- */
+    const baseUnpaidTickets = useMemo(
+        () =>
+            getDataArray(pendingResponse).filter(
+                (t) => isUnpaidNotOverdueTicket(t) || isUnpaidOverdueTicket(t),
+            ),
+        [pendingResponse],
+    );
 
-        // Strictly exclude paid tickets and overdue tickets
-        list = list.filter((t) => isUnpaidNotOverdueTicket(t));
+    const overdueCount = useMemo(
+        () => baseUnpaidTickets.filter(isOverdueTicket).length,
+        [baseUnpaidTickets],
+    );
+    const notOverdueCount = baseUnpaidTickets.length - overdueCount;
+
+    const allUnpaidTickets = useMemo(() => {
+        let list = baseUnpaidTickets;
+
+        if (recordMode === 'unpaid') {
+            list = list.filter((t) => !isOverdueTicket(t));
+        } else if (recordMode === 'overdue') {
+            list = list.filter((t) => isOverdueTicket(t));
+        }
 
         if (unpaidFilters.only_partial) {
             list = list.filter((t) => (parseFloat(t.total_paid) || 0) > 0);
@@ -1392,7 +1414,7 @@ const Payments = () => {
             if (cmp !== 0) return cmp;
             return (a.ticket_number || '').localeCompare(b.ticket_number || '');
         });
-    }, [pendingResponse, unpaidFilters]);
+    }, [baseUnpaidTickets, unpaidFilters, recordMode]);
 
     const unpaidLastPage = Math.max(
         1,
@@ -1544,7 +1566,7 @@ const Payments = () => {
         }
     };
 
-    const totalUnpaidCount = allUnpaidTickets.length;
+    const totalUnpaidCount = baseUnpaidTickets.length;
 
     const ticketHistory = ticketHistoryResponse?.data?.ticket;
     const ticketHistorySummary = ticketHistoryResponse?.data?.summary;
@@ -1866,16 +1888,6 @@ const Payments = () => {
                         </span>
                     </TabsTrigger>
                     <TabsTrigger
-                        value="overdue"
-                        className="data-[state=active]:bg-[#C8202F] data-[state=active]:text-white flex items-center gap-2"
-                    >
-                        <AlertTriangle className="w-4 h-4" />
-                        Overdue
-                        <span className="ml-1 text-xs bg-white/20 px-2 py-0.5 rounded-full">
-                            {overdueCount}
-                        </span>
-                    </TabsTrigger>
-                    <TabsTrigger
                         value="warrant"
                         className="data-[state=active]:bg-[#7C3AED] data-[state=active]:text-white flex items-center gap-2"
                     >
@@ -1896,17 +1908,35 @@ const Payments = () => {
                                 <Filter className="w-3.5 h-3.5 text-[#16233F]" />
                                 View Filter:
                             </span>
-                            <button
-                                type="button"
-                                onClick={() => setRecordMode('unpaid')}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${recordMode === 'unpaid'
-                                    ? 'bg-[#16233F] text-white border-[#16233F]'
-                                    : 'bg-white text-[#64748B] border-[#E3E7EE] hover:text-[#16233F]'
-                                    }`}
-                            >
-                                <Wallet className="w-3.5 h-3.5" />
-                                Unpaid (Not Overdue)
-                            </button>
+                            {[
+                                ['all', 'All Unpaid', Wallet, baseUnpaidTickets.length, '#16233F'],
+                                ['unpaid', 'Unpaid (Not Overdue)', Clock, notOverdueCount, '#16233F'],
+                                ['overdue', 'Overdue Unpaid', AlertTriangle, overdueCount, '#C8202F'],
+                            ].map(([mode, label, I, count, color]) => (
+                                <button
+                                    key={mode}
+                                    type="button"
+                                    onClick={() => {
+                                        setRecordMode(mode);
+                                        setUnpaidPage(1);
+                                    }}
+                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${recordMode === mode
+                                        ? 'text-white'
+                                        : 'bg-white text-[#64748B] border-[#E3E7EE] hover:text-[#16233F]'
+                                        }`}
+                                    style={
+                                        recordMode === mode
+                                            ? { background: color, borderColor: color }
+                                            : undefined
+                                    }
+                                >
+                                    <I className="w-3.5 h-3.5" />
+                                    {label}
+                                    <span className="text-[10px] bg-white/20 px-1.5 rounded-full">
+                                        {count}
+                                    </span>
+                                </button>
+                            ))}
                             <button
                                 type="button"
                                 onClick={() => setRecordMode('history')}
@@ -1920,7 +1950,7 @@ const Payments = () => {
                             </button>
                         </div>
 
-                        {recordMode === 'unpaid' ? (
+                        {recordMode !== 'history' ? (
                             <>
                                 {unpaidShowFilters && unpaidPanel}
 
@@ -1980,7 +2010,11 @@ const Payments = () => {
 
                                 <h2 className="font-['Oswald'] font-medium text-lg text-[#16233F] flex items-center gap-2 border-b-2 border-dashed border-[#CBD5E1] pb-2">
                                     <Wallet className="w-5 h-5 text-[#F0B429]" />
-                                    Unpaid Tickets (Not Overdue)
+                                    {recordMode === 'overdue'
+                                        ? 'Overdue Unpaid Tickets'
+                                        : recordMode === 'unpaid'
+                                            ? 'Unpaid Tickets (Not Overdue)'
+                                            : 'All Unpaid Tickets'}
                                     <span className="text-xs font-normal text-[#64748B] font-['Inter']">
                                         {unpaidMonth
                                             ? `(${formatMonthLabel(unpaidMonth)})`
@@ -2001,8 +2035,12 @@ const Payments = () => {
                                         <CheckCircle className="w-12 h-12 text-[#1E8449] mx-auto mb-3" />
                                         <p className="text-[#64748B]">
                                             {unpaidFilterCount > 0
-                                                ? 'No unpaid non-overdue tickets match the current filters.'
-                                                : 'No unpaid non-overdue tickets.'}
+                                                ? 'No tickets match the current filters.'
+                                                : recordMode === 'overdue'
+                                                    ? 'No overdue unpaid tickets.'
+                                                    : recordMode === 'unpaid'
+                                                        ? 'No unpaid non-overdue tickets.'
+                                                        : 'No unpaid tickets.'}
                                         </p>
                                     </div>
                                 ) : unpaidView === 'cards' ? (
@@ -2414,11 +2452,6 @@ const Payments = () => {
                             </>
                         )}
                     </div>
-                </TabsContent>
-
-                {/* ==================== OVERDUE TAB ==================== */}
-                <TabsContent value="overdue" className="mt-0">
-                    {tab === 'overdue' && <MissedDeadlineTab />}
                 </TabsContent>
 
                 {/* ==================== WARRANT VISIT TAB ==================== */}

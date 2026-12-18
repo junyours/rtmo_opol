@@ -1,8 +1,10 @@
 // web/src/services/api.js
 import axios from 'axios';
 
+// Falls back to the same website ("/api") when VITE_API_URL is not set.
+// The replace() removes a trailing slash to avoid "//api".
 const API_BASE_URL =
-    import.meta.env.VITE_API_URL + "/api";
+    (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') + '/api';
 
 console.log('🌐 API Base URL:', API_BASE_URL);
 

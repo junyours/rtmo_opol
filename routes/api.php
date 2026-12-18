@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
+use App\Http\Controllers\API\InsightController;
+
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\TicketController;
 use App\Http\Controllers\API\ViolatorController;
@@ -81,6 +83,8 @@ Route::get('/DeviceSwitch/status', [DeviceSwitchController::class, 'status'])
 */
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/insights', [InsightController::class, 'generate'])
+    ->middleware(['staff', 'throttle:10,1']);
 
     /*
     |----------------------- FACE REGISTRATION (mobile) -----------------------

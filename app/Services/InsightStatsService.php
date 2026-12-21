@@ -25,7 +25,6 @@ class InsightStatsService
             'previous_range'   => $this->label($prevStart, $prevEnd),
             'current'          => $this->summary($start, $end),
             'previous'         => $this->summary($prevStart, $prevEnd),
-            'open_tickets_now' => $this->openNow(),
             'data_checks'      => $this->dataChecks(),
             'unavailable'      => ['Audit log data (nothing is recorded in system_logs)'],
         ];
@@ -104,6 +103,12 @@ class InsightStatsService
             'tickets_issued'     => $tickets->count(),
             'now_paid'           => $tickets->where('status', 'paid')->count(),
             'now_unpaid'         => $tickets->where('status', 'issued')->count(),
+            // Part of now_unpaid: this period's tickets only, never all-time.
+            'now_unpaid_past_deadline' => Ticket::query()
+                ->whereIn('ticket_id', $tickets->pluck('ticket_id'))
+                ->where('status', 'issued')
+                ->where('payment_due_at', '<', now())
+                ->count(),
             'fines_issued'       => round((float) (clone $lines)->sum('tv.fine_amount'), 2),
             'violations'         => (clone $lines)
                 ->select('vt.violation_name as name', DB::raw('COUNT(*) as total'))
@@ -131,18 +136,6 @@ class InsightStatsService
             ->filter(fn ($u) => $u->is_active || $counts->has($u->user_id))
             ->mapWithKeys(fn ($u) => ["Enforcer #{$u->user_id}" => (int) $counts->get($u->user_id, 0)])
             ->sortDesc()->all();
-    }
-
-    private function openNow(): array
-    {
-        $open = fn () => Ticket::query()->active()->where('status', 'issued');
-
-        return [
-            'unpaid'           => $open()->count(),
-            'past_deadline'    => $open()->where('payment_due_at', '<', now())->count(),
-            'due_within_1_day' => $open()->whereBetween('payment_due_at', [now(), now()->addDay()])->count(),
-            'note'             => 'past_deadline tickets are part of unpaid, not additional to it',
-        ];
     }
 
     private function dataChecks(): array

@@ -37,7 +37,7 @@ class InsightController extends Controller
         }
 
         $range = $stats['current_range'];
-        $cacheKey = "ai-insights:v4:{$input['period']}:{$range['from']}:" . substr($range['to'], 0, 10);
+        $cacheKey = "ai-insights:v5:{$input['period']}:{$range['from']}:" . substr($range['to'], 0, 10);
 
         if (!$request->boolean('refresh') && ($cached = Cache::get($cacheKey))) {
             return response()->json($this->withNames($cached) + ['cached' => true]);
